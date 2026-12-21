@@ -1,0 +1,107 @@
+{
+  // Secure VPS guide, chapter 7: lock the corridor one way.
+  //
+  // This is a HuJSON policy file. HuJSON is JSON with comments and
+  // trailing commas allowed, which is the format the Tailscale admin
+  // console accepts for the access control policy.
+  //
+  // What this policy does, in plain words:
+  //   - Your own devices, in group:admins, may start SSH connections
+  //     to servers tagged tag:server, on TCP port 22 only.
+  //   - Nothing else is allowed. Rules only allow, so anything not
+  //     listed here is denied. In particular, the server gets no rule
+  //     that lets it start connections to your laptop or phone.
+  //
+  // Before you save this in the admin console:
+  //   1. Replace you@example.com with the account email you sign in
+  //      with. That address is a placeholder, not a real account.
+  //   2. Tag your server with tag:server, as chapter 7 describes.
+  //   3. Keep a second way in open, such as your provider recovery
+  //      console, until a fresh SSH login through Tailscale works.
+  //   4. Run the policy tests in the admin console. The tests below
+  //      must pass before you trust the policy.
+  //
+  // Warning: deleting the grants section does not deny everything.
+  // It brings back the default allow-all policy, where every device
+  // can reach every other device. Keep an explicit grants list.
+  //
+  // This grant covers ordinary SSH: the normal SSH server on your
+  // VPS, reached at its Tailscale address, with your normal SSH
+  // keys. Tailscale SSH is a separate feature with its own ssh
+  // section in the policy. This file does not enable it, and the
+  // guide main path does not need it.
+  //
+  // Check the current grants syntax and test format against the
+  // official Tailscale access control documentation before saving.
+  // Policy syntax and console labels change over time.
+
+  "groups": {
+    // The people whose devices may administer servers. Start with
+    // only yourself. Add a person only when they truly need SSH.
+    "group:admins": ["you@example.com"],
+  },
+
+  "tagOwners": {
+    // Who may assign the tag:server role to a machine. The tag gives
+    // the server a role identity, so rules follow the role instead
+    // of the person who happened to set the machine up.
+    "tag:server": ["group:admins"],
+  },
+
+  "grants": [
+    {
+      // Your devices may reach tagged servers for SSH only.
+      // Add a port here only when a chapter tells you to, and only
+      // for the exact service you mean to reach privately. For
+      // example, a private dashboard you open over Tailscale might
+      // need its own tcp port added as a second entry.
+      "src": ["group:admins"],
+      "dst": ["tag:server"],
+      "ip": ["tcp:22"],
+    },
+    // There is deliberately no grant with tag:server as the source.
+    // That absence is the one-way corridor: the server cannot start
+    // connections back to your laptop or phone.
+  ],
+
+  // Tests name a source, then the destinations it must reach
+  // (accept) and must not reach (deny), each written as a
+  // destination and port, such as tag:server:22. Chapter 7 prints
+  // this same policy. If the chapter copy and this file ever show
+  // different test shapes, stop and check the current official
+  // test format before saving either one. A test in a shape the
+  // console does not understand proves nothing.
+  "tests": [
+    {
+      // The allowed path must work: admins can SSH to servers.
+      "src": "group:admins",
+      "accept": ["tag:server:22"],
+      // And nothing else on the server is open to admins by
+      // default. Port 8000 is denied here on purpose. Chapter 15
+      // adds it to the grant only if you reach a private dashboard
+      // over Tailscale, and that chapter moves tcp:8000 from this
+      // deny list to the accept list at the same time. If you add
+      // any other private port to the grant above, move that port
+      // from deny to accept here as well.
+      "deny": ["tag:server:80", "tag:server:443", "tag:server:3000", "tag:server:8000"],
+    },
+    {
+      // The reverse direction must stay closed. The server gets
+      // no grant as a source, so it must not start connections
+      // even to another tagged server, on SSH, web, app, or
+      // dashboard ports. This is the one-way corridor, asserted
+      // in the direction the headline promise cares about.
+      "src": "tag:server",
+      "deny": ["tag:server:22", "tag:server:80", "tag:server:443", "tag:server:3000", "tag:server:8000"],
+    },
+    // Honest limit of these tests: they cannot name your laptop
+    // or phone as a destination, because this policy gives admin
+    // devices no tag or host name to point a test at. So the
+    // exact server-to-laptop path is not asserted here, and
+    // inventing a selector for it would fake the proof. What the
+    // tests do assert is that the server, as a source, is denied
+    // to every destination this policy can name. The live reverse
+    // check in chapter 7 covers the laptop path itself. Read
+    // both together, and trust neither alone.
+  ],
+}

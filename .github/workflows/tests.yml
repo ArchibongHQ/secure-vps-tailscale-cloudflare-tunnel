@@ -1,0 +1,27 @@
+# Tests and shell lint only. This repository holds guide source and
+# scripts. It never deploys anything, so there is no deploy job here
+# and there must never be one.
+name: Tests
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  checker-tests:
+    name: Checker tests and shellcheck
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Check out the repository
+        uses: actions/checkout@v4
+
+      - name: Run the checker test suite
+        run: bash tests/test-check-server.sh
+
+      - name: Lint the shell scripts
+        run: shellcheck scripts/check-server.sh tests/test-check-server.sh

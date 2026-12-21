@@ -1,0 +1,70 @@
+# Secure VPS guide, chapter 8: run one small app first.
+#
+# This file runs a tiny hello app in Docker Compose. Docker Compose
+# is a way to describe a container, which is a boxed-up program, in
+# one text file and start it with one command.
+#
+# The safety shape, in plain words:
+#   - The app port is published as 127.0.0.1:3000:8080, so it
+#     listens inside this server only. The Cloudflare Tunnel
+#     connector on the same server can reach it. The street cannot.
+#     A bare "3000:8080" would listen on every address, and Docker
+#     published ports can bypass the host firewall. Never use the
+#     bare form for an app behind the tunnel.
+#   - The container runs as a non-root user, drops Linux
+#     capabilities, and cannot gain new privileges.
+#   - restart: unless-stopped brings the app back after a reboot.
+#   - A named volume keeps the app data when the container is
+#     replaced. A volume is storage Docker manages outside the
+#     container box. Back it up as chapter 12 describes. A volume
+#     on the same server is not a backup by itself.
+#
+# Run it from the folder that holds this file:
+#   sudo docker compose up -d
+# Then check it from the server itself:
+#   curl http://127.0.0.1:3000
+# Stop it with:
+#   sudo docker compose down
+# The sudo is deliberate. Chapter 8 told you not to join the
+# docker group, so Docker commands carry sudo in this guide.
+# Docker usually stores the app-data volume under a longer name
+# that starts with the folder name, such as hello-app_app-data.
+# Read the real name with sudo docker volume ls before backing
+# it up, as chapter 12 shows.
+#
+# The image is the unprivileged nginx variant, which serves a
+# static hello page and is built to run without root. Pin and
+# update image versions deliberately, and check the current image
+# documentation before you rely on a tag in production.
+
+services:
+  hello-app:
+    image: nginxinc/nginx-unprivileged:stable-alpine
+    container_name: hello-app
+    restart: unless-stopped
+    # Non-root user inside the container. The unprivileged image
+    # defaults to this user; naming it here keeps the promise
+    # visible and checked.
+    user: "101:101"
+    ports:
+      # Host side first: 127.0.0.1:3000 is where the tunnel knocks.
+      # Container side second: 8080 is where this image listens.
+      - "127.0.0.1:3000:8080"
+    volumes:
+      - app-data:/usr/share/nginx/html
+    read_only: true
+    tmpfs:
+      - /tmp
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+    healthcheck:
+      test: ["CMD", "wget", "-q", "-O", "/dev/null", "http://127.0.0.1:8080/"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 10s
+
+volumes:
+  app-data:

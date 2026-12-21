@@ -1,0 +1,63 @@
+# Secure VPS guide, chapter 9: Cloudflare Tunnel.
+#
+# This is the locally managed tunnel shape: the ingress rules live
+# in a config file on your server. Ingress means the rules that say
+# which public hostname goes to which local service.
+#
+# The guide main path teaches the remotely managed dashboard flow,
+# because a beginner can see each setting. Use this file only if
+# you chose the locally managed route. Treat this file as a
+# reference shape only. The guide does not teach that route step
+# by step, so check the current official commands first. Do not
+# mix the two flows in one set of steps.
+#
+# Placeholders only. Replace every value in angle brackets and the
+# example hostname with your own:
+#   - <TUNNEL-UUID-PLACEHOLDER> is the tunnel identifier Cloudflare
+#     gave you when you created the tunnel.
+#   - The credentials file holds the tunnel credential. Treat it
+#     like a password. It lives on the server with tight file
+#     permissions, and it never goes in version control, a
+#     screenshot, a ticket, or a chat.
+#   - app.example.com is a made-up hostname. Use a hostname on a
+#     domain you control and have added to Cloudflare.
+#
+# Order matters for a private tool: create the Cloudflare Access
+# application and its Allow policy first, chapter 10, and only
+# then publish the hostname. A published hostname with no Access
+# policy is open to everyone who finds the address.
+#
+# One app, one hostname. The public sample below points at
+# 127.0.0.1:3000. A private tool needs its own app on its own
+# port, for example 127.0.0.1:3001, behind its own hostname,
+# like the commented example further down. Access guards a
+# hostname, not the app behind it. If both hostnames pointed at
+# the same local address, anyone could skip the bouncer through
+# the public hostname.
+#
+# Check the current locally managed tunnel commands and file layout
+# against the official Cloudflare documentation before use.
+
+tunnel: <TUNNEL-UUID-PLACEHOLDER>
+credentials-file: /etc/cloudflared/<TUNNEL-UUID-PLACEHOLDER>.json
+
+ingress:
+  # Your app. The service address is inside this server only,
+  # which matches the Docker Compose example binding to
+  # 127.0.0.1:3000. The tunnel connector knocks from inside.
+  - hostname: app.example.com
+    service: http://127.0.0.1:3000
+
+  # Private tool example, commented out on purpose. Uncomment
+  # only after the Access application and Allow policy for this
+  # hostname exist, chapter 10, and only with the private app
+  # listening on its own port. Never point this at port 3000
+  # while the public hostname above also points there.
+  # - hostname: tool.example.com
+  #   service: http://127.0.0.1:3001
+
+  # Catch-all rule, always last. Any hostname that matches no rule
+  # above gets a plain 404, which means not found. Without this
+  # rule, cloudflared refuses to start, and that refusal protects
+  # you from publishing something you did not mean to publish.
+  - service: http_status:404

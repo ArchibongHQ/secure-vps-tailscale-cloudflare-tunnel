@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" width="800" height="450" role="img" aria-labelledby="title desc">
+<title id="title">Access is the bouncer</title><desc id="desc">Cloudflare Access checks who a visitor is at the door. People on the list go through to the app. People not on the list are turned away. The app login stays on too.</desc>
+<defs><marker id="ag" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#177245"/></marker><marker id="ab" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#1F7AD1"/></marker><marker id="ar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#B42318"/></marker><marker id="an" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#102A43"/></marker></defs>
+<rect x="4" y="4" width="792" height="442" rx="18" fill="#EEF4FA" stroke="#B9CFE3" stroke-width="2"/>
+<text x="400" y="44" font-family="Arial, Helvetica, sans-serif" font-size="27" font-weight="700" fill="#102A43" text-anchor="middle">Access checks names at the door</text>
+<circle cx="95" cy="177" r="18" fill="#D9EDFB" stroke="#102A43" stroke-width="2"/>
+<path d="M71 247 Q95 203 119 247" fill="none" stroke="#1F7AD1" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="95" y="273" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="700" fill="#102A43" text-anchor="middle">Visitor</text>
+<path d="M300 153 L342 169 L342 213 Q342 247 300 263 Q258 247 258 213 L258 169 Z" fill="#D9EDFB" stroke="#1F7AD1" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="300" cy="207" r="17" fill="#177245" stroke="none" stroke-width="2"/>
+<path d="M291.5 207 L297.96 214.14 L309.35 199.35" fill="none" stroke="#FFFFFF" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="300" y="291" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="700" fill="#102A43" text-anchor="middle">Access</text>
+<text x="300" y="120" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="700" fill="#102A43" text-anchor="middle">Who are you?</text>
+<line x1="135" y1="205" x2="235" y2="205" stroke="#1F7AD1" stroke-width="5" stroke-linecap="round" marker-end="url(#ab)"/>
+<path d="M350 180 C450 150 520 165 585 190" fill="none" stroke="#177245" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#ag)"/>
+<circle cx="470" cy="158" r="16" fill="#177245" stroke="none" stroke-width="2"/>
+<path d="M462.0 158 L468.08 164.72 L478.8 150.8" fill="none" stroke="#FFFFFF" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="470" y="132" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="700" fill="#177245" text-anchor="middle">On the list</text>
+<rect x="590" y="150" width="140" height="110" rx="14" fill="#D9EDFB" stroke="#102A43" stroke-width="3"/>
+<text x="660" y="195" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="700" fill="#102A43" text-anchor="middle">Your app</text>
+<text x="660" y="221" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="700" fill="#102A43" text-anchor="middle">Login stays on</text>
+<path d="M350 250 C450 300 540 315 620 315" fill="none" stroke="#B42318" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="9 7" marker-end="url(#ar)"/>
+<circle cx="485" cy="300" r="17" fill="#B42318" stroke="none" stroke-width="2"/>
+<line x1="477.35" y1="292.35" x2="492.65" y2="307.65" stroke="#FFFFFF" stroke-width="4" stroke-linecap="round"/>
+<line x1="492.65" y1="292.35" x2="477.35" y2="307.65" stroke="#FFFFFF" stroke-width="4" stroke-linecap="round"/>
+<text x="485" y="345" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="700" fill="#B42318" text-anchor="middle">Not on the list: turned away</text>
+</svg>

@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" width="800" height="450" role="img" aria-labelledby="title desc">
+<title id="title">Care calendar</title><desc id="desc">Daily jobs: updates run and the app answers. Weekly jobs: disk space, failed logins, and keys near expiry. Monthly jobs: a restore test, a disk check, and an access review.</desc>
+<defs><marker id="ag" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#177245"/></marker><marker id="ab" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#1F7AD1"/></marker><marker id="ar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#B42318"/></marker><marker id="an" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#102A43"/></marker></defs>
+<rect x="4" y="4" width="792" height="442" rx="18" fill="#EEF4FA" stroke="#B9CFE3" stroke-width="2"/>
+<text x="400" y="44" font-family="Arial, Helvetica, sans-serif" font-size="27" font-weight="700" fill="#102A43" text-anchor="middle">Little jobs, on a rhythm</text>
+<rect x="45" y="105" width="225" height="285" rx="16" fill="#FFFFFF" stroke="#1F7AD1" stroke-width="3"/>
+<rect x="45" y="105" width="225" height="58" rx="16" fill="#D9EDFB" stroke="none" stroke-width="0"/>
+<rect x="45" y="140" width="225" height="23" rx="0" fill="#D9EDFB" stroke="none" stroke-width="0"/>
+<text x="157" y="143" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="700" fill="#102A43" text-anchor="middle">Every day</text>
+<line x1="90" y1="92" x2="90" y2="118" stroke="#1F7AD1" stroke-width="6" stroke-linecap="round"/>
+<line x1="225" y1="92" x2="225" y2="118" stroke="#1F7AD1" stroke-width="6" stroke-linecap="round"/>
+<circle cx="80" cy="209" r="13" fill="#177245" stroke="none" stroke-width="2"/>
+<path d="M73.5 209 L78.44 214.46 L87.15 203.15" fill="none" stroke="#FFFFFF" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="177" y="215" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="400" fill="#243B53" text-anchor="middle">Updates run</text>
+<circle cx="80" cy="267" r="13" fill="#177245" stroke="none" stroke-width="2"/>
+<path d="M73.5 267 L78.44 272.46 L87.15 261.15" fill="none" stroke="#FFFFFF" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="177" y="273" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="400" fill="#243B53" text-anchor="middle">App answers</text>
+<circle cx="80" cy="325" r="13" fill="#177245" stroke="none" stroke-width="2"/>
+<path d="M73.5 325 L78.44 330.46 L87.15 319.15" fill="none" stroke="#FFFFFF" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="177" y="331" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="400" fill="#243B53" text-anchor="middle">Backups ran</text>
+<rect x="295" y="105" width="225" height="285" rx="16" fill="#FFFFFF" stroke="#177245" stroke-width="3"/>
+<rect x="295" y="105" width="225" height="58" rx="16" fill="#DDF2E3" stroke="none" stroke-width="0"/>
+<rect x="295" y="140" width="225" height="23" rx="0" fill="#DDF2E3" stroke="none" stroke-width="0"/>
+<text x="407" y="143" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="700" fill="#102A43" text-anchor="middle">Every week</text>
+<line x1="340" y1="92" x2="340" y2="118" stroke="#177245" stroke-width="6" stroke-linecap="round"/>
+<line x1="475" y1="92" x2="475" y2="118" stroke="#177245" stroke-width="6" stroke-linecap="round"/>
+<circle cx="330" cy="209" r="13" fill="#177245" stroke="none" stroke-width="2"/>
+<path d="M323.5 209 L328.44 214.46 L337.15 203.15" fill="none" stroke="#FFFFFF" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="427" y="215" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="400" fill="#243B53" text-anchor="middle">Disk space</text>
+<circle cx="330" cy="267" r="13" fill="#177245" stroke="none" stroke-width="2"/>
+<path d="M323.5 267 L328.44 272.46 L337.15 261.15" fill="none" stroke="#FFFFFF" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="427" y="273" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="400" fill="#243B53" text-anchor="middle">Failed logins</text>
+<circle cx="330" cy="325" r="13" fill="#177245" stroke="none" stroke-width="2"/>
+<path d="M323.5 325 L328.44 330.46 L337.15 319.15" fill="none" stroke="#FFFFFF" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="425" y="323" font-family="Arial, Helvetica, sans-serif" font-size="17" font-weight="400" fill="#243B53" text-anchor="middle">Keys expiring</text>
+<text x="425" y="344" font-family="Arial, Helvetica, sans-serif" font-size="17" font-weight="400" fill="#243B53" text-anchor="middle">soon</text>
+<rect x="545" y="105" width="225" height="285" rx="16" fill="#FFFFFF" stroke="#935F06" stroke-width="3"/>
+<rect x="545" y="105" width="225" height="58" rx="16" fill="#FFF0C2" stroke="none" stroke-width="0"/>
+<rect x="545" y="140" width="225" height="23" rx="0" fill="#FFF0C2" stroke="none" stroke-width="0"/>
+<text x="657" y="143" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="700" fill="#102A43" text-anchor="middle">Every month</text>
+<line x1="590" y1="92" x2="590" y2="118" stroke="#935F06" stroke-width="6" stroke-linecap="round"/>
+<line x1="725" y1="92" x2="725" y2="118" stroke="#935F06" stroke-width="6" stroke-linecap="round"/>
+<circle cx="580" cy="209" r="13" fill="#177245" stroke="none" stroke-width="2"/>
+<path d="M573.5 209 L578.44 214.46 L587.15 203.15" fill="none" stroke="#FFFFFF" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="677" y="215" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="400" fill="#243B53" text-anchor="middle">Restore test</text>
+<circle cx="580" cy="267" r="13" fill="#177245" stroke="none" stroke-width="2"/>
+<path d="M573.5 267 L578.44 272.46 L587.15 261.15" fill="none" stroke="#FFFFFF" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="677" y="273" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="400" fill="#243B53" text-anchor="middle">Disk check</text>
+<circle cx="580" cy="325" r="13" fill="#177245" stroke="none" stroke-width="2"/>
+<path d="M573.5 325 L578.44 330.46 L587.15 319.15" fill="none" stroke="#FFFFFF" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="677" y="331" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="400" fill="#243B53" text-anchor="middle">Review access</text>
+</svg>

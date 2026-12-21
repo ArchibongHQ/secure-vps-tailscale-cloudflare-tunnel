@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" width="800" height="450" role="img" aria-labelledby="title desc">
+<title id="title">Recovery ladder</title><desc id="desc">Four ways back in, easiest first: a second terminal, the provider console, the Tailscale admin page, then rebuild from backup.</desc>
+<defs><marker id="ag" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#177245"/></marker><marker id="ab" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#1F7AD1"/></marker><marker id="ar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#B42318"/></marker><marker id="an" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#102A43"/></marker></defs>
+<rect x="4" y="4" width="792" height="442" rx="18" fill="#EEF4FA" stroke="#B9CFE3" stroke-width="2"/>
+<text x="400" y="44" font-family="Arial, Helvetica, sans-serif" font-size="27" font-weight="700" fill="#102A43" text-anchor="middle">Locked out? Climb in order</text>
+<text x="400" y="72" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="400" fill="#486581" text-anchor="middle">Start with the easiest rung.</text>
+<rect x="55" y="300" width="168" height="96" rx="14" fill="#FFFFFF" stroke="#177245" stroke-width="3"/>
+<circle cx="139" cy="298" r="19" fill="#177245" stroke="none" stroke-width="2"/>
+<text x="139" y="305" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="700" fill="#FFFFFF" text-anchor="middle">1</text>
+<text x="139" y="336" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="700" fill="#102A43" text-anchor="middle">Second</text>
+<text x="139" y="358" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="700" fill="#102A43" text-anchor="middle">terminal</text>
+<text x="139" y="382" font-family="Arial, Helvetica, sans-serif" font-size="17" font-weight="400" fill="#486581" text-anchor="middle">Use the open one</text>
+<rect x="233" y="244" width="168" height="96" rx="14" fill="#FFFFFF" stroke="#1F7AD1" stroke-width="3"/>
+<circle cx="317" cy="242" r="19" fill="#1F7AD1" stroke="none" stroke-width="2"/>
+<text x="317" y="249" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="700" fill="#FFFFFF" text-anchor="middle">2</text>
+<text x="317" y="280" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="700" fill="#102A43" text-anchor="middle">Provider</text>
+<text x="317" y="302" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="700" fill="#102A43" text-anchor="middle">console</text>
+<text x="317" y="326" font-family="Arial, Helvetica, sans-serif" font-size="17" font-weight="400" fill="#486581" text-anchor="middle">Host web page</text>
+<rect x="411" y="188" width="168" height="96" rx="14" fill="#FFFFFF" stroke="#935F06" stroke-width="3"/>
+<circle cx="495" cy="186" r="19" fill="#935F06" stroke="none" stroke-width="2"/>
+<text x="495" y="193" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="700" fill="#FFFFFF" text-anchor="middle">3</text>
+<text x="495" y="224" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="700" fill="#102A43" text-anchor="middle">Tailscale</text>
+<text x="495" y="246" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="700" fill="#102A43" text-anchor="middle">admin page</text>
+<text x="495" y="270" font-family="Arial, Helvetica, sans-serif" font-size="17" font-weight="400" fill="#486581" text-anchor="middle">Check devices</text>
+<rect x="589" y="132" width="168" height="96" rx="14" fill="#FFFFFF" stroke="#B42318" stroke-width="3"/>
+<circle cx="673" cy="130" r="19" fill="#B42318" stroke="none" stroke-width="2"/>
+<text x="673" y="137" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="700" fill="#FFFFFF" text-anchor="middle">4</text>
+<text x="673" y="168" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="700" fill="#102A43" text-anchor="middle">Rebuild from</text>
+<text x="673" y="190" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="700" fill="#102A43" text-anchor="middle">backup</text>
+<text x="673" y="214" font-family="Arial, Helvetica, sans-serif" font-size="17" font-weight="400" fill="#486581" text-anchor="middle">Fresh server</text>
+<text x="400" y="425" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="700" fill="#102A43" text-anchor="middle">Easiest first. Hardest last.</text>
+</svg>

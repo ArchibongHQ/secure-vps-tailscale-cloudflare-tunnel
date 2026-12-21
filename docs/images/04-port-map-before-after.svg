@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" width="800" height="450" role="img" aria-labelledby="title desc">
+<title id="title">Port map before and after</title><desc id="desc">On the left a server has four open public doors anyone can knock on. On the right the same server has no public inbound doors, and private ways still work.</desc>
+<defs><marker id="ag" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#177245"/></marker><marker id="ab" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#1F7AD1"/></marker><marker id="ar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#B42318"/></marker><marker id="an" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#102A43"/></marker></defs>
+<rect x="4" y="4" width="792" height="442" rx="18" fill="#EEF4FA" stroke="#B9CFE3" stroke-width="2"/>
+<text x="400" y="44" font-family="Arial, Helvetica, sans-serif" font-size="27" font-weight="700" fill="#102A43" text-anchor="middle">Open doors, then no public doors</text>
+<rect x="45" y="95" width="330" height="315" rx="16" fill="#FFFFFF" stroke="#B42318" stroke-width="2"/>
+<rect x="425" y="95" width="330" height="315" rx="16" fill="#FFFFFF" stroke="#177245" stroke-width="2"/>
+<text x="210" y="132" font-family="Arial, Helvetica, sans-serif" font-size="24" font-weight="700" fill="#B42318" text-anchor="middle">Before</text>
+<text x="590" y="132" font-family="Arial, Helvetica, sans-serif" font-size="24" font-weight="700" fill="#177245" text-anchor="middle">After</text>
+<rect x="150" y="150" width="120" height="120" rx="12" fill="#102A43" stroke="#102A43" stroke-width="2"/>
+<rect x="164" y="168" width="92" height="24" rx="6" fill="#1D4568" stroke="none" stroke-width="0"/>
+<circle cx="178" cy="180" r="5" fill="#DDF2E3" stroke="none" stroke-width="2"/>
+<line x1="194" y1="180" x2="246" y2="180" stroke="#7FC4F5" stroke-width="4" stroke-linecap="round"/>
+<rect x="164" y="204" width="92" height="24" rx="6" fill="#1D4568" stroke="none" stroke-width="0"/>
+<circle cx="178" cy="216" r="5" fill="#DDF2E3" stroke="none" stroke-width="2"/>
+<line x1="194" y1="216" x2="246" y2="216" stroke="#7FC4F5" stroke-width="4" stroke-linecap="round"/>
+<rect x="164" y="240" width="92" height="24" rx="6" fill="#1D4568" stroke="none" stroke-width="0"/>
+<circle cx="178" cy="252" r="5" fill="#DDF2E3" stroke="none" stroke-width="2"/>
+<line x1="194" y1="252" x2="246" y2="252" stroke="#7FC4F5" stroke-width="4" stroke-linecap="round"/>
+<rect x="78" y="310" width="46" height="62" rx="6" fill="#B42318" stroke="#102A43" stroke-width="3"/>
+<text x="101" y="348" font-family="Arial, Helvetica, sans-serif" font-size="17" font-weight="700" fill="#FFFFFF" text-anchor="middle">22</text>
+<rect x="150" y="310" width="46" height="62" rx="6" fill="#B42318" stroke="#102A43" stroke-width="3"/>
+<text x="173" y="348" font-family="Arial, Helvetica, sans-serif" font-size="17" font-weight="700" fill="#FFFFFF" text-anchor="middle">80</text>
+<rect x="222" y="310" width="46" height="62" rx="6" fill="#B42318" stroke="#102A43" stroke-width="3"/>
+<text x="245" y="348" font-family="Arial, Helvetica, sans-serif" font-size="17" font-weight="700" fill="#FFFFFF" text-anchor="middle">443</text>
+<rect x="294" y="310" width="46" height="62" rx="6" fill="#E8912D" stroke="#102A43" stroke-width="3"/>
+<text x="317" y="348" font-family="Arial, Helvetica, sans-serif" font-size="17" font-weight="700" fill="#FFFFFF" text-anchor="middle">8080</text>
+<text x="210" y="296" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="700" fill="#B42318" text-anchor="middle">Anyone can knock</text>
+<rect x="530" y="160" width="120" height="130" rx="12" fill="#102A43" stroke="#102A43" stroke-width="2"/>
+<rect x="544" y="178" width="92" height="24" rx="6" fill="#1D4568" stroke="none" stroke-width="0"/>
+<circle cx="558" cy="190" r="5" fill="#DDF2E3" stroke="none" stroke-width="2"/>
+<line x1="574" y1="190" x2="626" y2="190" stroke="#7FC4F5" stroke-width="4" stroke-linecap="round"/>
+<rect x="544" y="214" width="92" height="24" rx="6" fill="#1D4568" stroke="none" stroke-width="0"/>
+<circle cx="558" cy="226" r="5" fill="#DDF2E3" stroke="none" stroke-width="2"/>
+<line x1="574" y1="226" x2="626" y2="226" stroke="#7FC4F5" stroke-width="4" stroke-linecap="round"/>
+<rect x="544" y="250" width="92" height="24" rx="6" fill="#1D4568" stroke="none" stroke-width="0"/>
+<circle cx="558" cy="262" r="5" fill="#DDF2E3" stroke="none" stroke-width="2"/>
+<line x1="574" y1="262" x2="626" y2="262" stroke="#7FC4F5" stroke-width="4" stroke-linecap="round"/>
+<circle cx="590" cy="225" r="24" fill="#177245" stroke="none" stroke-width="2"/>
+<path d="M578.0 225 L587.12 235.08 L603.2 214.2" fill="none" stroke="#FFFFFF" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="590" y="325" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="700" fill="#102A43" text-anchor="middle">No public inbound doors</text>
+<text x="590" y="353" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="700" fill="#102A43" text-anchor="middle">Private ways still work</text>
+</svg>

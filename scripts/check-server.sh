@@ -184,7 +184,7 @@ check_ufw() {
       *' on tailscale0 '*) continue ;;
     esac
     case "$line" in
-      *' ALLOW '*|*' ALLOW IN '*|*' LIMIT '*|*' LIMIT IN '*) ;;
+      *' ALLOW '*|*' LIMIT '*) ;;
       *) continue ;;
     esac
     case "$line" in
@@ -193,9 +193,9 @@ check_ufw() {
     esac
     port=''
     case "$line" in
-      '22'|'22/'*|'22 '*|OpenSSH' '*|OpenSSH' ('*) port=22 ;;
+      '22'|'22/'*|'22 '*|OpenSSH' '*) port=22 ;;
       '443'|'443/'*|'443 '*|'WWW Secure'*|'WWW Full'*) port=443 ;;
-      '80'|'80/'*|'80 '*|'WWW '*|'WWW ('*) port=80 ;;
+      '80'|'80/'*|'80 '*|'WWW '*) port=80 ;;
     esac
     [ -n "$port" ] || continue
     problems=$((problems + 1))

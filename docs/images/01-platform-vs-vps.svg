@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" width="800" height="450" role="img" aria-labelledby="title desc">
+<title id="title">Platform versus your own VPS</title><desc id="desc">Two columns compare who runs the server, who fixes it, and what each choice costs in money and time.</desc>
+<defs><marker id="ag" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#177245"/></marker><marker id="ab" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#1F7AD1"/></marker><marker id="ar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#B42318"/></marker><marker id="an" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#102A43"/></marker></defs>
+<rect x="4" y="4" width="792" height="442" rx="18" fill="#EEF4FA" stroke="#B9CFE3" stroke-width="2"/>
+<text x="400" y="44" font-family="Arial, Helvetica, sans-serif" font-size="27" font-weight="700" fill="#102A43" text-anchor="middle">Platform or your own server?</text>
+<text x="400" y="72" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="400" fill="#486581" text-anchor="middle">The app is the same. The jobs change.</text>
+<rect x="55" y="100" width="320" height="290" rx="16" fill="#FFFFFF" stroke="#B9CFE3" stroke-width="2"/>
+<rect x="425" y="100" width="320" height="290" rx="16" fill="#FFFFFF" stroke="#1F7AD1" stroke-width="3"/>
+<text x="215" y="140" font-family="Arial, Helvetica, sans-serif" font-size="24" font-weight="700" fill="#102A43" text-anchor="middle">A platform</text>
+<text x="585" y="140" font-family="Arial, Helvetica, sans-serif" font-size="24" font-weight="700" fill="#102A43" text-anchor="middle">Your VPS</text>
+<circle cx="173" cy="198" r="30" fill="#D9EDFB" stroke="#1F7AD1" stroke-width="2"/>
+<circle cx="215" cy="178" r="40" fill="#D9EDFB" stroke="#1F7AD1" stroke-width="2"/>
+<circle cx="259" cy="198" r="32" fill="#D9EDFB" stroke="#1F7AD1" stroke-width="2"/>
+<rect x="153" y="188" width="124" height="34" rx="16" fill="#D9EDFB" stroke="none" stroke-width="0"/>
+<rect x="530" y="158" width="110" height="96" rx="12" fill="#102A43" stroke="#102A43" stroke-width="2"/>
+<rect x="544" y="176" width="82" height="24" rx="6" fill="#1D4568" stroke="none" stroke-width="0"/>
+<circle cx="558" cy="188" r="5" fill="#DDF2E3" stroke="none" stroke-width="2"/>
+<line x1="574" y1="188" x2="616" y2="188" stroke="#7FC4F5" stroke-width="4" stroke-linecap="round"/>
+<rect x="544" y="212" width="82" height="24" rx="6" fill="#1D4568" stroke="none" stroke-width="0"/>
+<circle cx="558" cy="224" r="5" fill="#DDF2E3" stroke="none" stroke-width="2"/>
+<line x1="574" y1="224" x2="616" y2="224" stroke="#7FC4F5" stroke-width="4" stroke-linecap="round"/>
+<rect x="544" y="248" width="82" height="24" rx="6" fill="#1D4568" stroke="none" stroke-width="0"/>
+<circle cx="558" cy="260" r="5" fill="#DDF2E3" stroke="none" stroke-width="2"/>
+<line x1="574" y1="260" x2="616" y2="260" stroke="#7FC4F5" stroke-width="4" stroke-linecap="round"/>
+<text x="215" y="292" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="400" fill="#243B53" text-anchor="middle">They run the server</text>
+<text x="585" y="292" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="400" fill="#243B53" text-anchor="middle">You run the server</text>
+<text x="215" y="319" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="400" fill="#243B53" text-anchor="middle">They patch and fix</text>
+<text x="585" y="319" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="400" fill="#243B53" text-anchor="middle">You patch and fix</text>
+<text x="215" y="346" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="400" fill="#243B53" text-anchor="middle">You pay more money</text>
+<text x="585" y="346" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="400" fill="#243B53" text-anchor="middle">You pay less money</text>
+<text x="215" y="373" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="400" fill="#243B53" text-anchor="middle">You spend less time</text>
+<text x="585" y="373" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="400" fill="#243B53" text-anchor="middle">You spend more time</text>
+</svg>

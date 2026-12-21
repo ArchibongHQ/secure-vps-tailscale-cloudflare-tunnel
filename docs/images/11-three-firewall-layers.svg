@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" width="800" height="450" role="img" aria-labelledby="title desc">
+<title id="title">Three firewall layers</title><desc id="desc">Three layers guard the app: the provider fence, the host fence, and the app login. Each one catches what the others miss.</desc>
+<defs><marker id="ag" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#177245"/></marker><marker id="ab" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#1F7AD1"/></marker><marker id="ar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#B42318"/></marker><marker id="an" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#102A43"/></marker></defs>
+<rect x="4" y="4" width="792" height="442" rx="18" fill="#EEF4FA" stroke="#B9CFE3" stroke-width="2"/>
+<text x="400" y="44" font-family="Arial, Helvetica, sans-serif" font-size="27" font-weight="700" fill="#102A43" text-anchor="middle">Three layers, not one</text>
+<circle cx="80" cy="197" r="18" fill="#D9EDFB" stroke="#102A43" stroke-width="2"/>
+<path d="M56 267 Q80 223 104 267" fill="none" stroke="#1F7AD1" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="80" y="293" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="700" fill="#102A43" text-anchor="middle">Street</text>
+<rect x="180" y="125" width="145" height="215" rx="16" fill="#D9EDFB" stroke="#1F7AD1" stroke-width="3"/>
+<line x1="202" y1="185" x2="303" y2="185" stroke="#1F7AD1" stroke-width="5" stroke-linecap="round"/>
+<line x1="202" y1="230" x2="303" y2="230" stroke="#1F7AD1" stroke-width="5" stroke-linecap="round"/>
+<line x1="202" y1="275" x2="303" y2="275" stroke="#1F7AD1" stroke-width="5" stroke-linecap="round"/>
+<circle cx="252" cy="160" r="19" fill="#1F7AD1" stroke="none" stroke-width="2"/>
+<text x="252" y="167" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="700" fill="#FFFFFF" text-anchor="middle">1</text>
+<text x="252" y="302" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="700" fill="#102A43" text-anchor="middle">Provider</text>
+<text x="252" y="324" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="700" fill="#102A43" text-anchor="middle">fence</text>
+<rect x="355" y="125" width="145" height="215" rx="16" fill="#DDF2E3" stroke="#177245" stroke-width="3"/>
+<line x1="377" y1="185" x2="478" y2="185" stroke="#177245" stroke-width="5" stroke-linecap="round"/>
+<line x1="377" y1="230" x2="478" y2="230" stroke="#177245" stroke-width="5" stroke-linecap="round"/>
+<line x1="377" y1="275" x2="478" y2="275" stroke="#177245" stroke-width="5" stroke-linecap="round"/>
+<circle cx="427" cy="160" r="19" fill="#177245" stroke="none" stroke-width="2"/>
+<text x="427" y="167" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="700" fill="#FFFFFF" text-anchor="middle">2</text>
+<text x="427" y="302" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="700" fill="#102A43" text-anchor="middle">Host</text>
+<text x="427" y="324" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="700" fill="#102A43" text-anchor="middle">fence</text>
+<rect x="530" y="125" width="145" height="215" rx="16" fill="#FFF0C2" stroke="#935F06" stroke-width="3"/>
+<line x1="552" y1="185" x2="653" y2="185" stroke="#935F06" stroke-width="5" stroke-linecap="round"/>
+<line x1="552" y1="230" x2="653" y2="230" stroke="#935F06" stroke-width="5" stroke-linecap="round"/>
+<line x1="552" y1="275" x2="653" y2="275" stroke="#935F06" stroke-width="5" stroke-linecap="round"/>
+<circle cx="602" cy="160" r="19" fill="#935F06" stroke="none" stroke-width="2"/>
+<text x="602" y="167" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="700" fill="#FFFFFF" text-anchor="middle">3</text>
+<text x="602" y="302" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="700" fill="#102A43" text-anchor="middle">App</text>
+<text x="602" y="324" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="700" fill="#102A43" text-anchor="middle">login</text>
+<line x1="325" y1="232" x2="353" y2="232" stroke="#102A43" stroke-width="4" stroke-linecap="round" marker-end="url(#an)"/>
+<line x1="500" y1="232" x2="528" y2="232" stroke="#102A43" stroke-width="4" stroke-linecap="round" marker-end="url(#an)"/>
+<line x1="125" y1="232" x2="172" y2="232" stroke="#B42318" stroke-width="5" stroke-linecap="round" marker-end="url(#ar)"/>
+<text x="400" y="392" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="700" fill="#102A43" text-anchor="middle">Each layer catches what the others miss.</text>
+</svg>

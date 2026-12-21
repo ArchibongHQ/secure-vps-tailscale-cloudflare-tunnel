@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" width="800" height="450" role="img" aria-labelledby="title desc">
+<title id="title">Three doors decision tree</title><desc id="desc">Two questions lead to one of three ways in: Tailscale alone for only you, Tunnel plus Access for named people, or Tunnel plus the app login for the public.</desc>
+<defs><marker id="ag" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#177245"/></marker><marker id="ab" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#1F7AD1"/></marker><marker id="ar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#B42318"/></marker><marker id="an" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#102A43"/></marker></defs>
+<rect x="4" y="4" width="792" height="442" rx="18" fill="#EEF4FA" stroke="#B9CFE3" stroke-width="2"/>
+<text x="400" y="44" font-family="Arial, Helvetica, sans-serif" font-size="27" font-weight="700" fill="#102A43" text-anchor="middle">Who needs to get in?</text>
+<text x="400" y="72" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="400" fill="#486581" text-anchor="middle">Answer two questions. Pick one door.</text>
+<rect x="285" y="92" width="230" height="62" rx="14" fill="#D9EDFB" stroke="#1F7AD1" stroke-width="2"/>
+<text x="400" y="118" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="700" fill="#102A43" text-anchor="middle">Only you</text>
+<text x="400" y="142" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="700" fill="#102A43" text-anchor="middle">need it?</text>
+<path d="M285 123 L140 123 L140 292" fill="none" stroke="#177245" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#ag)"/>
+<text x="212" y="108" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="700" fill="#177245" text-anchor="middle">Yes</text>
+<line x1="400" y1="154" x2="400" y2="190" stroke="#102A43" stroke-width="4" stroke-linecap="round" marker-end="url(#an)"/>
+<text x="425" y="178" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="700" fill="#102A43" text-anchor="middle">No</text>
+<rect x="285" y="192" width="230" height="62" rx="14" fill="#FFF0C2" stroke="#935F06" stroke-width="2"/>
+<text x="400" y="218" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="700" fill="#102A43" text-anchor="middle">Named people</text>
+<text x="400" y="242" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="700" fill="#102A43" text-anchor="middle">in a browser?</text>
+<path d="M400 254 L400 292" fill="none" stroke="#1F7AD1" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#ab)"/>
+<path d="M515 223 C590 223 650 250 665 292" fill="none" stroke="#935F06" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#an)"/>
+<text x="430" y="282" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="700" fill="#1F7AD1" text-anchor="middle">Yes</text>
+<text x="610" y="215" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="700" fill="#935F06" text-anchor="middle">No, public</text>
+<rect x="35" y="295" width="210" height="112" rx="14" fill="#FFFFFF" stroke="#177245" stroke-width="3"/>
+<rect x="51" y="320" width="38" height="62" rx="6" fill="#177245" stroke="#102A43" stroke-width="3"/>
+<circle cx="77" cy="351.0" r="5" fill="#FFFFFF" stroke="none" stroke-width="2"/>
+<text x="163" y="320" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="700" fill="#177245" text-anchor="middle">Door 1</text>
+<text x="163" y="342" font-family="Arial, Helvetica, sans-serif" font-size="17" font-weight="700" fill="#102A43" text-anchor="middle">Tailscale</text>
+<text x="163" y="363" font-family="Arial, Helvetica, sans-serif" font-size="17" font-weight="700" fill="#102A43" text-anchor="middle">alone</text>
+<text x="140" y="390" font-family="Arial, Helvetica, sans-serif" font-size="17" font-weight="400" fill="#486581" text-anchor="middle">Only you</text>
+<rect x="295" y="295" width="210" height="112" rx="14" fill="#FFFFFF" stroke="#1F7AD1" stroke-width="3"/>
+<rect x="311" y="320" width="38" height="62" rx="6" fill="#1F7AD1" stroke="#102A43" stroke-width="3"/>
+<circle cx="337" cy="351.0" r="5" fill="#FFFFFF" stroke="none" stroke-width="2"/>
+<text x="423" y="320" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="700" fill="#1F7AD1" text-anchor="middle">Door 2</text>
+<text x="423" y="342" font-family="Arial, Helvetica, sans-serif" font-size="17" font-weight="700" fill="#102A43" text-anchor="middle">Tunnel plus</text>
+<text x="423" y="363" font-family="Arial, Helvetica, sans-serif" font-size="17" font-weight="700" fill="#102A43" text-anchor="middle">Access</text>
+<text x="400" y="390" font-family="Arial, Helvetica, sans-serif" font-size="17" font-weight="400" fill="#486581" text-anchor="middle">Named people</text>
+<rect x="555" y="295" width="210" height="112" rx="14" fill="#FFFFFF" stroke="#935F06" stroke-width="3"/>
+<rect x="571" y="320" width="38" height="62" rx="6" fill="#935F06" stroke="#102A43" stroke-width="3"/>
+<circle cx="597" cy="351.0" r="5" fill="#FFFFFF" stroke="none" stroke-width="2"/>
+<text x="683" y="320" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="700" fill="#935F06" text-anchor="middle">Door 3</text>
+<text x="683" y="342" font-family="Arial, Helvetica, sans-serif" font-size="17" font-weight="700" fill="#102A43" text-anchor="middle">Tunnel plus</text>
+<text x="683" y="363" font-family="Arial, Helvetica, sans-serif" font-size="17" font-weight="700" fill="#102A43" text-anchor="middle">app login</text>
+<text x="660" y="390" font-family="Arial, Helvetica, sans-serif" font-size="17" font-weight="400" fill="#486581" text-anchor="middle">The public</text>
+</svg>

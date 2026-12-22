@@ -1,0 +1,789 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light dark" />
+<meta name="description" content="Secure VPS is a beginner guide to run web apps on a rented Linux server with private Tailscale access and a Cloudflare Tunnel front door, without opening public inbound ports." />
+<link rel="icon" href="data:," />
+<title>Secure VPS: Tailscale and Cloudflare Tunnel guide</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;800;900&family=Public+Sans:ital,wght@0,400;0,600;0,700;1,400&family=IBM+Plex+Mono:wght@400;600&display=swap" rel="stylesheet" />
+<style>
+:root{
+  --bg:#F4F8FB; --panel:#FFFFFF; --panel2:#EAF2F8; --ink:#102A43; --muted:#486581;
+  --line:rgba(16,42,67,.18); --teal:#177245; --teal-soft:#DDF2E3; --amber:#935F06; --amber-soft:#FFF3D6;
+  --coral:#B42318; --coral-soft:#FDECEA; --blue:#1565B0; --blue-soft:#D9EDFB; --accent-bright:#1F7AD1;
+  --code-bg:#102A43; --code-ink:#D9EDFB; --shadow:0 12px 32px rgba(16,42,67,.14); --radius:16px;
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --bg:#0B1D2E; --panel:#12314D; --panel2:#173A59; --ink:#FFFFFF; --muted:#A9C6DE;
+    --line:rgba(217,237,251,.22); --teal:#5ED39A; --teal-soft:#123B2C; --amber:#F2C572; --amber-soft:#3D2F14;
+    --coral:#FF9D94; --coral-soft:#40201C; --blue:#7FC4F5; --blue-soft:#173A59; --accent-bright:#7FC4F5;
+    --code-bg:#071726; --code-ink:#D9EDFB; --shadow:0 12px 32px rgba(0,0,0,.35);
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#0B1D2E; --panel:#12314D; --panel2:#173A59; --ink:#FFFFFF; --muted:#A9C6DE;
+  --line:rgba(217,237,251,.22); --teal:#5ED39A; --teal-soft:#123B2C; --amber:#F2C572; --amber-soft:#3D2F14;
+  --coral:#FF9D94; --coral-soft:#40201C; --blue:#7FC4F5; --blue-soft:#173A59; --accent-bright:#7FC4F5;
+  --code-bg:#071726; --code-ink:#D9EDFB; --shadow:0 12px 32px rgba(0,0,0,.35);
+}
+:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.skip{position:absolute;left:-9999px;top:0;background:var(--panel);color:var(--ink);padding:12px 18px;z-index:60;font-weight:700}
+.skip:focus{left:12px;top:12px}
+section[id],main[id]{scroll-margin-top:84px}
+.wordmark{display:inline-flex;align-items:center;gap:9px;font-family:"Archivo",sans-serif;font-weight:900;font-size:18px;color:var(--ink);text-decoration:none;min-height:44px;padding:6px 8px 6px 0}
+.wordmark svg{width:30px;height:30px;flex:none}
+.fact-strip{display:flex;gap:8px;flex-wrap:wrap;margin-top:20px}
+.fact-strip span{font-size:13.5px;font-weight:700;background:var(--panel2);color:var(--muted);padding:5px 12px;border-radius:999px}
+.group-head{grid-column:1/-1;font-size:20px;font-weight:800;margin-top:14px}
+.port-slider{position:relative;--split:50%}
+.port-slider .after-layer{position:absolute;inset:0;clip-path:inset(0 0 0 var(--split))}
+.port-slider .divider{position:absolute;top:0;bottom:0;left:var(--split);width:4px;background:var(--blue);transform:translateX(-50%);border-radius:2px;pointer-events:none}
+.port-labels{display:flex;justify-content:space-between;gap:12px;font-weight:800;font-family:"Archivo",sans-serif;font-size:16px;margin-bottom:8px}.port-labels .before{color:var(--coral)}.port-labels .after{color:var(--teal);text-align:right}
+.port-range{width:100%;min-height:44px;accent-color:var(--blue);margin-top:8px}
+.example-tag{display:inline-block;background:var(--amber-soft);color:var(--amber);font-weight:700;font-size:12.5px;padding:3px 11px;border-radius:999px;margin-bottom:12px;font-family:"Public Sans",sans-serif}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Public Sans",system-ui,sans-serif;font-size:17px;line-height:1.6;padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
+h1,h2,h3{font-family:"Archivo",sans-serif;line-height:1.1;margin:0;letter-spacing:-.012em}
+a{color:var(--blue)}
+code{font-family:"IBM Plex Mono",monospace;font-size:.92em;background:var(--panel2);padding:.06em .34em;border-radius:6px;overflow-wrap:anywhere}
+button{font:inherit;cursor:pointer}
+.wrap{max-width:1180px;margin:0 auto;padding:0 20px}
+figure{margin:0}
+svg.diagram{width:100%;height:auto;display:block}
+svg.diagram text{font-family:"Public Sans",sans-serif;fill:var(--ink)}
+svg.diagram .t{font-family:"Archivo",sans-serif;font-weight:800}
+svg.diagram .s{fill:var(--muted)}
+figcaption{font-size:15px;color:var(--muted);padding:12px 4px 4px}
+
+/* Top bar: navigation plus the motion control, in layout space */
+.topbar{position:sticky;top:0;z-index:40;background:color-mix(in srgb,var(--bg) 90%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.topbar-in{display:flex;align-items:center;gap:6px;max-width:1180px;margin:0 auto;padding:6px 20px;flex-wrap:wrap}
+.topbar nav{display:flex;gap:2px;flex-wrap:wrap;flex:1}
+.topbar nav a{color:var(--ink);text-decoration:none;font-weight:600;font-size:15px;padding:11px 11px;border-radius:10px;min-height:44px;display:inline-flex;align-items:center}
+.topbar nav a:hover{background:var(--panel2)}
+.pause-btn{border:1.5px solid var(--line);background:var(--panel);color:var(--ink);border-radius:999px;padding:8px 16px;font-weight:700;font-size:14px;display:inline-flex;align-items:center;gap:8px;min-height:44px}
+.pause-btn .dot{width:9px;height:9px;border-radius:50%;background:var(--teal)}
+.pause-btn[aria-pressed="true"] .dot{background:var(--coral)}
+
+/* Hero */
+.hero{padding:46px 0 8px}
+.hero-grid{display:grid;grid-template-columns:1fr 1fr;gap:38px;align-items:center}
+.eyebrow{display:inline-block;background:var(--teal-soft);color:var(--teal);font-weight:700;font-size:14px;padding:6px 14px;border-radius:999px;margin-bottom:16px}
+.hero h1{font-size:clamp(36px,5.4vw,60px);font-weight:900}
+.hero h1 .a{color:var(--teal)} .hero h1 .b{color:var(--amber)}
+.pitch{font-size:20px;color:var(--muted);margin:18px 0 0;max-width:32em}
+.hero-points{list-style:none;padding:0;margin:24px 0 0;display:grid;gap:11px}
+.hero-points li{display:flex;gap:11px;align-items:flex-start;font-weight:600}
+.tick{flex:none;width:25px;height:25px;border-radius:8px;background:var(--teal-soft);color:var(--teal);display:grid;place-items:center;font-weight:900;font-size:14px;margin-top:2px}
+.cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:11px 23px;border-radius:13px;font-weight:700;text-decoration:none;border:1.5px solid transparent;font-size:16.5px}
+.btn-solid{background:var(--ink);color:var(--bg)}
+.btn-teal{background:var(--teal);color:#fff}
+.btn-ghost{border-color:var(--line);color:var(--ink);background:var(--panel)}
+.btn:hover{filter:brightness(1.07)}
+.diagram-card{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:18px 18px 10px}
+.flat{box-shadow:none}
+.honest{margin:36px 0 0;display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.honest div{border-radius:var(--radius);padding:18px 22px;border:1.5px solid}
+.honest .h1{background:var(--coral-soft);border-color:var(--coral)}
+.honest .h2{background:var(--amber-soft);border-color:var(--amber)}
+.honest p{margin:0}
+.honest strong{display:block;font-family:"Archivo",sans-serif;font-size:18px;margin-bottom:4px}
+
+/* Sections */
+section{padding:58px 0 4px}
+.sec-head{max-width:820px}
+.sec-head h2{font-size:clamp(28px,3.8vw,40px);font-weight:900}
+.sec-head p{color:var(--muted);font-size:18.5px;margin:12px 0 0}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:28px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:28px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:22px}
+.card h3{font-size:21px;font-weight:800;margin-bottom:8px}
+.card p{margin:0;color:var(--muted)}
+.card .diagram-card{box-shadow:none;background:var(--bg);margin-top:16px;padding:14px 14px 6px}
+.tag{display:inline-block;font-family:"IBM Plex Mono",monospace;font-size:12.5px;font-weight:600;text-transform:uppercase;letter-spacing:.06em;padding:3px 11px;border-radius:999px;margin-bottom:12px}
+.tag-teal{background:var(--teal-soft);color:var(--teal)} .tag-amber{background:var(--amber-soft);color:var(--amber)}
+.tag-coral{background:var(--coral-soft);color:var(--coral)} .tag-blue{background:var(--blue-soft);color:var(--blue)}
+
+/* Three doors picker */
+.door-opts{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:28px}
+.door-opt{text-align:left;border:2px solid var(--line);background:var(--panel);color:var(--ink);border-radius:var(--radius);padding:20px;min-height:44px;transition:border-color .2s,transform .2s}
+.door-opt:hover{transform:translateY(-2px)}
+.door-opt .who{font-family:"IBM Plex Mono",monospace;font-size:12.5px;font-weight:600;text-transform:uppercase;letter-spacing:.06em;display:block;margin-bottom:8px}
+.door-opt b{font-family:"Archivo",sans-serif;font-size:20px;display:block;line-height:1.2}
+.door-opt span.sub{color:var(--muted);font-size:15px;display:block;margin-top:6px}
+.door-opt[data-door="1"] .who{color:var(--teal)} .door-opt[data-door="2"] .who{color:var(--amber)} .door-opt[data-door="3"] .who{color:var(--blue)}
+.door-opt[aria-checked="true"][data-door="1"]{border-color:var(--teal);background:var(--teal-soft)}
+.door-opt[aria-checked="true"][data-door="2"]{border-color:var(--amber);background:var(--amber-soft)}
+.door-opt[aria-checked="true"][data-door="3"]{border-color:var(--blue);background:var(--blue-soft)}
+.door-result{margin-top:18px;background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:24px;display:grid;grid-template-columns:1.15fr .85fr;gap:26px;align-items:center}
+.door-result h3{font-size:24px;font-weight:800}
+.door-result p{color:var(--muted);margin:10px 0 0}
+.door-result .path{font-family:"IBM Plex Mono",monospace;font-size:14.5px;background:var(--bg);border:1px dashed var(--line);border-radius:12px;padding:12px 16px;margin-top:16px;color:var(--ink);overflow-wrap:anywhere}
+.door-result .links{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
+.door-result .links a{display:inline-flex;align-items:center;min-height:44px;padding:8px 16px;border-radius:11px;border:1.5px solid var(--line);color:var(--ink);font-weight:700;text-decoration:none;background:var(--bg)}
+.door-result .links a:hover{border-color:var(--teal)}
+.admin-note{margin-top:16px;background:var(--coral-soft);border:1.5px solid var(--coral);border-radius:14px;padding:15px 20px}
+.admin-note p{margin:0}
+
+/* Care, backup, ladder visuals built from labelled blocks */
+.blocks{display:grid;gap:10px;margin-top:18px}
+.block{display:flex;gap:13px;align-items:center;background:var(--bg);border:1px solid var(--line);border-radius:13px;padding:12px 15px}
+.block .n{flex:none;width:38px;height:38px;border-radius:11px;display:grid;place-items:center;font-family:"Archivo",sans-serif;font-weight:900;font-size:17px;background:var(--teal-soft);color:var(--teal)}
+.block.amber .n{background:var(--amber-soft);color:var(--amber)}
+.block.blue .n{background:var(--blue-soft);color:var(--blue)}
+.block.coral .n{background:var(--coral-soft);color:var(--coral)}
+.block b{display:block;font-size:16px;line-height:1.3}
+.block span{color:var(--muted);font-size:14.5px;line-height:1.4;display:block}
+
+/* Chapter cards */
+.chapters{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:28px}
+.chap{display:flex;flex-direction:column;gap:8px;background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:18px;text-decoration:none;color:var(--ink);transition:border-color .2s,transform .2s;min-height:44px}
+.chap:hover{border-color:var(--teal);transform:translateY(-2px)}
+.chap .top{display:flex;align-items:center;gap:12px}
+.chap .icon{flex:none;width:46px;height:46px;border-radius:13px;background:var(--panel2);display:grid;place-items:center}
+.chap .icon svg{width:28px;height:28px;stroke:var(--teal);fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.chap .num{font-family:"IBM Plex Mono",monospace;font-size:13px;font-weight:600;color:var(--muted)}
+.chap h3{font-size:18px;font-weight:800}
+.chap p{margin:0;font-size:15px;color:var(--muted);line-height:1.5;flex:1}
+.chips{display:flex;gap:7px;flex-wrap:wrap}
+.chip{font-size:12.5px;font-weight:700;padding:3px 10px;border-radius:999px;background:var(--panel2);color:var(--muted)}
+.chip.diff{background:var(--teal-soft);color:var(--teal)}
+
+/* Checker terminal */
+.checker-grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:18px;margin-top:28px;align-items:start}
+.terminal{background:var(--code-bg);color:var(--code-ink);border-radius:var(--radius);padding:20px 22px;font-family:"IBM Plex Mono",monospace;font-size:14.5px;line-height:1.75;overflow-wrap:anywhere;box-shadow:var(--shadow)}
+.terminal .dots{display:flex;gap:7px;margin-bottom:14px}
+.terminal .dots i{width:12px;height:12px;border-radius:50%;background:#3d5a6d;display:block}
+.terminal p{margin:0 0 4px}
+.terminal .cmd{color:#fff;font-weight:600}
+.terminal .pass{color:#4ade80;font-weight:600} .terminal .warn{color:#fbbf24;font-weight:600} .terminal .fail{color:#f87171;font-weight:600}
+
+/* Questions */
+.faq{margin-top:26px;display:grid;gap:12px;max-width:900px}
+details{background:var(--panel);border:1px solid var(--line);border-radius:15px;padding:0 22px}
+summary{font-family:"Archivo",sans-serif;font-weight:800;font-size:18px;padding:17px 0;cursor:pointer;min-height:44px;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:14px}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";font-size:24px;color:var(--teal);flex:none}
+details[open] summary::after{content:"\2212"}
+details p{margin:0 0 18px;color:var(--muted)}
+
+/* Download and footer */
+.download{margin-top:30px;background:var(--ink);color:var(--bg);border-radius:24px;padding:clamp(26px,4.5vw,46px);display:grid;grid-template-columns:1.2fr .8fr;gap:26px;align-items:center}
+.download h2{font-size:clamp(26px,3.4vw,36px);font-weight:900}
+.download p{margin:12px 0 0;opacity:.85;font-size:17.5px}
+.download .cta{margin-top:0;justify-content:flex-start}
+.download .btn-solid{background:var(--teal);color:#fff}
+.download .btn-ghost{background:transparent;color:var(--bg);border-color:color-mix(in srgb,var(--bg) 45%,transparent)}
+footer{padding:48px 0 42px;color:var(--muted);font-size:15px}
+footer .wrap{border-top:1px solid var(--line);padding-top:24px}
+footer p{margin:0 0 8px}
+
+/* Motion. Content is visible without it. Reveals only enhance. */
+.flow{stroke-dasharray:9 8;animation:flowmove 1.5s linear infinite}
+@keyframes flowmove{to{stroke-dashoffset:-34}}
+body.motion-off .flow{animation:none}
+.reveal-pending{transform:translateY(10px)}
+.reveal-in{transform:none;transition:transform .55s cubic-bezier(0.22,1,0.36,1)}
+@media (prefers-reduced-motion:reduce){
+  .flow{animation:none}
+  html{scroll-behavior:auto}
+  .door-opt:hover,.chap:hover{transform:none}
+}
+
+@media (max-width:960px){
+  .hero-grid,.grid2,.checker-grid,.download{grid-template-columns:1fr}
+  .grid3,.chapters{grid-template-columns:1fr 1fr}
+  .door-result{grid-template-columns:1fr}
+}
+@media (max-width:680px){
+  .door-opts,.grid3,.chapters,.honest{grid-template-columns:1fr}
+  .topbar nav{flex:1 1 100%;order:2}
+  .pause-btn{order:1;margin-left:auto}
+  .topbar nav a{font-size:14px;padding:10px 8px}
+  .topbar-in{padding:6px 12px}
+  .wrap{padding:0 16px}
+  section{padding:44px 0 4px}
+  .hero{padding-top:32px}
+  .terminal{font-size:13.5px;padding:16px}
+}
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="topbar-in">
+    <a class="wordmark" href="#main" aria-label="Secure VPS home"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M6 20L20 7l14 13" fill="none" stroke="var(--ink)" stroke-width="3" stroke-linecap="round"/><path d="M11 18v14h18V18" fill="var(--blue-soft)" stroke="var(--ink)" stroke-width="3"/><rect x="17" y="23" width="7" height="9" fill="var(--coral-soft)" stroke="var(--coral)" stroke-width="2"/><circle cx="31" cy="9" r="3.5" fill="var(--amber)"/></svg>Secure VPS</a>
+    <nav aria-label="Guide sections">
+      <a href="#doors">Three doors</a>
+      <a href="#picture">The picture</a>
+      <a href="#chapters">Chapters</a>
+      <a href="#checker">Checker</a>
+      <a href="#questions">Questions</a>
+      <a href="https://github.com/ArchibongHQ/secure-vps-tailscale-cloudflare-tunnel">GitHub</a>
+    </nav>
+    <button class="pause-btn" id="themeBtn" type="button" aria-pressed="false">Dark theme</button>
+    <button class="pause-btn" id="pauseBtn" aria-pressed="false" type="button"><span class="dot" aria-hidden="true"></span><span id="pauseLabel">Pause motion</span></button>
+  </div>
+</header>
+
+<main id="main">
+  <div class="wrap hero">
+    <div class="hero-grid">
+      <div>
+        <span class="eyebrow">A beginner guide in 17 chapters</span>
+        <h1>Your own server, with <span class="a">no public doors</span> and one <span class="b">outbound phone line</span>.</h1>
+        <p class="pitch">Run web apps on a rented Linux server. You use a private corridor. Visitors use a tunnel your server dials out to.</p>
+        <ul class="hero-points">
+          <li><span class="tick" aria-hidden="true">&#10003;</span>Tailscale connects only your laptop and phone.</li>
+          <li><span class="tick" aria-hidden="true">&#10003;</span>Cloudflare Tunnel gives visitors a road in, with no public doors open.</li>
+          <li><span class="tick" aria-hidden="true">&#10003;</span>Every chapter: picture, reason, steps, check, fixes, undo.</li>
+        </ul>
+        <div class="cta">
+          <a class="btn btn-solid" href="https://github.com/ArchibongHQ/secure-vps-tailscale-cloudflare-tunnel/blob/main/docs/01-the-big-picture.md">Start chapter 1</a>
+          <a class="btn btn-ghost" href="https://github.com/ArchibongHQ/secure-vps-tailscale-cloudflare-tunnel/releases/tag/v0.1.0">Download guide pack</a>
+        </div>
+        <div class="fact-strip" aria-label="Guide facts"><span>17 chapters</span><span>14 diagrams</span><span>Read-only checker</span><span>MIT licence</span></div>
+      </div>
+      <figure class="diagram-card">
+        <svg class="diagram" viewBox="0 0 620 540" role="img" aria-label="House diagram. The street door on the public internet is shut and crossed out. A private Tailscale corridor connects your laptop and phone to the house. An outbound Cloudflare Tunnel phone line runs from the house to Cloudflare, and visitors reach Cloudflare instead of knocking on the house.">
+          <rect x="8" y="456" width="604" height="14" rx="7" fill="var(--line)"/>
+          <text x="18" y="500" font-size="22" class="s">The street: the public internet</text>
+          <path d="M370 110 L590 110 L590 456 L370 456 Z" fill="var(--panel2)" stroke="var(--ink)" stroke-width="3"/>
+          <path d="M346 114 L480 38 L614 114" fill="none" stroke="var(--ink)" stroke-width="7" stroke-linecap="round"/>
+          <text x="480" y="158" font-size="27" text-anchor="middle" class="t">Your VPS</text>
+          <text x="480" y="188" font-size="21" text-anchor="middle" class="s">a rented computer</text>
+          <rect x="436" y="336" width="138" height="88" rx="12" fill="var(--panel)" stroke="var(--teal)" stroke-width="3"/>
+          <text x="505" y="374" font-size="23" text-anchor="middle" class="t">Your app</text>
+          <text x="505" y="404" font-size="20" text-anchor="middle" class="s">127.0.0.1:3000</text>
+          <rect x="370" y="336" width="44" height="120" fill="var(--coral-soft)" stroke="var(--coral)" stroke-width="3"/>
+          <path d="M370 366 H414 M370 396 H414 M370 426 H414" stroke="var(--coral)" stroke-width="2.5"/>
+          <path d="M358 328 L426 464 M426 328 L358 464" stroke="var(--coral)" stroke-width="5" stroke-linecap="round"/>
+          <text x="350" y="362" font-size="22" text-anchor="end" fill="var(--coral)" font-weight="700">Street door shut</text>
+          <rect x="16" y="206" width="150" height="86" rx="10" fill="var(--panel)" stroke="var(--ink)" stroke-width="3"/>
+          <rect x="14" y="292" width="152" height="12" rx="6" fill="var(--ink)"/>
+          <text x="91" y="244" font-size="20" text-anchor="middle" class="t">Your laptop</text>
+          <text x="91" y="272" font-size="19" text-anchor="middle" class="s">and phone</text>
+          <path id="heroCorridor" class="flow" d="M174 262 C 256 274, 340 300, 432 338" fill="none" stroke="var(--teal)" stroke-width="6" stroke-linecap="round"/>
+          <circle r="9" fill="var(--teal)"><animateMotion dur="3.4s" repeatCount="indefinite"><mpath href="#heroCorridor"/></animateMotion></circle>
+          <text x="178" y="230" font-size="21" fill="var(--teal)" font-weight="700">Tailscale corridor</text>
+          <ellipse cx="132" cy="82" rx="112" ry="48" fill="var(--amber-soft)" stroke="var(--amber)" stroke-width="3"/>
+          <text x="132" y="78" font-size="25" text-anchor="middle" class="t">Cloudflare</text>
+          <text x="132" y="106" font-size="20" text-anchor="middle" class="s">the front desk</text>
+          <path id="heroTunnel" class="flow" d="M452 262 C 382 176, 316 118, 246 94" fill="none" stroke="var(--amber)" stroke-width="6" stroke-linecap="round"/>
+          <circle r="9" fill="var(--amber)"><animateMotion dur="3s" repeatCount="indefinite"><mpath href="#heroTunnel"/></animateMotion></circle>
+          <text x="222" y="148" font-size="20" text-anchor="middle" fill="var(--amber)" font-weight="700">Tunnel phone line</text>
+          <text x="222" y="176" font-size="19" text-anchor="middle" class="s">your server calls out</text>
+          <circle cx="74" cy="380" r="20" fill="var(--panel)" stroke="var(--ink)" stroke-width="3"/>
+          <path d="M74 400 v38 M50 416 h48 M74 438 l-20 30 M74 438 l20 30" stroke="var(--ink)" stroke-width="4" stroke-linecap="round" fill="none"/>
+          <text x="74" y="528" font-size="21" text-anchor="middle" class="s">A visitor</text>
+          <path d="M100 368 C 112 300, 122 214, 128 140" fill="none" stroke="var(--muted)" stroke-width="3.5" stroke-dasharray="3 8" stroke-linecap="round"/>
+          <text x="205" y="322" font-size="19" text-anchor="middle" class="s">app.example.com</text>
+        </svg>
+        <figcaption>Corridor for you. Phone line for visitors. Street door shut.</figcaption>
+      </figure>
+    </div>
+
+    <div class="honest">
+      <div class="h1"><p><strong>Honest safety wording.</strong> This setup reduces direct exposure. It does not make a weak app safe.</p></div>
+      <div class="h2"><p><strong>Honest limit, before you buy.</strong> Not yet run end to end on a fresh server. Facts checked on 21 December 2026.</p></div>
+    </div>
+  </div>
+
+  <section id="doors" aria-labelledby="doors-h">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <h2 id="doors-h">First, pick the right door</h2>
+        <p>Every app is a room. Tap who may enter, and see the door that fits.</p>
+      </div>
+      <div class="door-opts reveal" role="radiogroup" aria-label="Who needs to reach your app">
+        <button class="door-opt" type="button" role="radio" data-door="1" aria-checked="true"><span class="who">Door 1</span><b>Only you</b><span class="sub">Your laptop and phone. A private dashboard.</span></button>
+        <button class="door-opt" type="button" role="radio" data-door="2" aria-checked="false"><span class="who">Door 2</span><b>Named people</b><span class="sub">In a browser, nothing to install. A family photo page.</span></button>
+        <button class="door-opt" type="button" role="radio" data-door="3" aria-checked="false"><span class="who">Door 3</span><b>Everyone</b><span class="sub">Public on purpose. A blog or product page.</span></button>
+      </div>
+      <div class="door-result reveal" aria-live="polite">
+        <div>
+          <h3 id="doorTitle">Door 1: Tailscale alone</h3>
+          <p id="doorText">Your devices reach the app through the private corridor. The app never gets a public address, so strangers have nothing to knock on.</p>
+          <p class="path" id="doorPath">Your laptop and phone, through Tailscale, to your app</p>
+          <div class="links" id="doorLinks"></div>
+        </div>
+        <figure>
+          <svg class="diagram" viewBox="0 0 460 300" role="img" id="doorSvg" aria-label="Door diagram that changes with your choice. It now shows a private corridor from your device to the app, with no public address.">
+            <rect x="8" y="104" width="144" height="92" rx="14" fill="var(--panel2)" stroke="var(--ink)" stroke-width="3"/>
+            <text x="80" y="144" font-size="20" text-anchor="middle" class="t" id="doorFrom">Your device</text>
+            <text x="80" y="172" font-size="18" text-anchor="middle" class="s" id="doorFromSub">laptop, phone</text>
+            <path id="doorLine" class="flow" d="M162 150 H296" fill="none" stroke="var(--teal)" stroke-width="7" stroke-linecap="round"/>
+            <circle r="9" id="doorPacket" fill="var(--teal)"><animateMotion dur="2.2s" repeatCount="indefinite"><mpath href="#doorLine"/></animateMotion></circle>
+            <text x="222" y="112" font-size="21" text-anchor="middle" font-weight="700" id="doorMid" fill="var(--teal)">Tailscale</text>
+            <text x="222" y="196" font-size="19" text-anchor="middle" class="s" id="doorMidSub">private corridor</text>
+            <rect x="308" y="84" width="134" height="132" rx="14" fill="var(--panel2)" stroke="var(--ink)" stroke-width="3"/>
+            <rect x="352" y="116" width="46" height="72" rx="7" id="doorShape" fill="var(--teal-soft)" stroke="var(--teal)" stroke-width="3"/>
+            <circle cx="388" cy="154" r="4.5" id="doorKnob" fill="var(--teal)"/>
+            <text x="375" y="252" font-size="22" text-anchor="middle" class="t">Your app</text>
+            <text x="230" y="288" font-size="20" text-anchor="middle" class="s" id="doorCaption">No public address at all</text>
+          </svg>
+        </figure>
+      </div>
+      <div class="admin-note reveal"><p><strong>Admin tools never use the public door.</strong> Dashboards and database tools stay at Door 1, or Door 2 at most.</p></div>
+    </div>
+  </section>
+
+  <section id="picture" aria-labelledby="picture-h">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <h2 id="picture-h">The picture, piece by piece</h2>
+        <p>Four ideas carry the whole guide. Each gets exact steps and a test.</p>
+      </div>
+
+      <div class="grid2">
+        <article class="card reveal">
+          <span class="tag tag-teal">Chapter 7</span>
+          <h3>One-way corridor</h3>
+          <p>Your devices may start connections to the server. The server may not start back to your laptop or phone.</p>
+          <figure class="diagram-card">
+            <svg class="diagram" viewBox="0 0 560 300" role="img" aria-label="One-way corridor diagram. Your laptop and phone can start connections to the server. The server cannot start connections back to them.">
+              <rect x="24" y="86" width="150" height="104" rx="14" fill="var(--panel)" stroke="var(--ink)" stroke-width="3"/>
+              <text x="99" y="132" font-size="22" text-anchor="middle" class="t">Your devices</text>
+              <text x="99" y="162" font-size="20" text-anchor="middle" class="s">laptop, phone</text>
+              <path id="oneWay" class="flow" d="M190 116 H356" stroke="var(--teal)" stroke-width="7" stroke-linecap="round"/>
+              <circle r="9" fill="var(--teal)"><animateMotion dur="2.2s" repeatCount="indefinite"><mpath href="#oneWay"/></animateMotion></circle>
+              <path d="M372 116 l-22 -13 v26 z" fill="var(--teal)"/>
+              <text x="280" y="92" font-size="20" text-anchor="middle" font-weight="700" fill="var(--teal)">You may start</text>
+              <rect x="386" y="86" width="150" height="104" rx="14" fill="var(--panel2)" stroke="var(--ink)" stroke-width="3"/>
+              <text x="461" y="132" font-size="22" text-anchor="middle" class="t">Your VPS</text>
+              <text x="461" y="162" font-size="20" text-anchor="middle" class="s">the server</text>
+              <path d="M356 222 H226" stroke="var(--coral)" stroke-width="5" stroke-dasharray="3 9" stroke-linecap="round"/>
+              <path d="M196 210 L220 234 M220 210 L196 234" stroke="var(--coral)" stroke-width="5" stroke-linecap="round"/>
+              <text x="280" y="268" font-size="20" text-anchor="middle" font-weight="700" fill="var(--coral)">The server may not start back</text>
+            </svg>
+            <figcaption>Chapter 7 replaces allow everything with a short list.</figcaption>
+          </figure>
+        </article>
+        <article class="card reveal">
+          <span class="tag tag-amber">Chapter 9</span>
+          <h3>The tunnel: your server calls out</h3>
+          <p>A tunnel reverses the direction. Your server calls Cloudflare, keeps the line open, and visits travel down it.</p>
+          <figure class="diagram-card">
+            <svg class="diagram" viewBox="0 0 560 380" role="img" aria-label="Tunnel sequence. First your server calls out to Cloudflare. The line stays open. A visitor arrives at Cloudflare. The visit travels down the open line to your app on 127.0.0.1.">
+              <circle cx="70" cy="58" r="34" fill="var(--amber-soft)" stroke="var(--amber)" stroke-width="3"/>
+              <text x="70" y="68" font-size="26" text-anchor="middle" class="t" fill="var(--amber)">1</text>
+              <text x="122" y="52" font-size="22" class="t">Visitor opens the address</text>
+              <text x="122" y="80" font-size="20" class="s">app.example.com, in a browser</text>
+              <path d="M70 100 V126" stroke="var(--line)" stroke-width="5" stroke-linecap="round"/>
+              <circle cx="70" cy="162" r="34" fill="var(--amber-soft)" stroke="var(--amber)" stroke-width="3"/>
+              <text x="70" y="172" font-size="26" text-anchor="middle" class="t" fill="var(--amber)">2</text>
+              <text x="122" y="156" font-size="22" class="t">Cloudflare receives the visit</text>
+              <text x="122" y="184" font-size="20" class="s">at the front desk, not your door</text>
+              <path d="M70 204 V230" stroke="var(--line)" stroke-width="5" stroke-linecap="round"/>
+              <circle cx="70" cy="266" r="34" fill="var(--amber-soft)" stroke="var(--amber)" stroke-width="3"/>
+              <text x="70" y="276" font-size="26" text-anchor="middle" class="t" fill="var(--amber)">3</text>
+              <text x="122" y="260" font-size="22" class="t">Server holds the line open</text>
+              <text x="122" y="288" font-size="20" class="s">it called out first, and keeps calling</text>
+              <path id="tunnelStep" class="flow" d="M70 308 V340 H300" fill="none" stroke="var(--amber)" stroke-width="6" stroke-linecap="round"/>
+              <circle r="8" fill="var(--amber)"><animateMotion dur="2.6s" repeatCount="indefinite"><mpath href="#tunnelStep"/></animateMotion></circle>
+              <rect x="290" y="312" width="252" height="58" rx="12" fill="var(--panel)" stroke="var(--teal)" stroke-width="3"/>
+              <text x="416" y="349" font-size="20" text-anchor="middle" class="t">4. Visit reaches app</text>
+            </svg>
+            <figcaption>The tunnel is the road, not the lock.</figcaption>
+          </figure>
+        </article>
+        <article class="card reveal">
+          <span class="tag tag-amber">Chapter 10</span>
+          <h3>Access: the bouncer before the road</h3>
+          <p>Access checks identity before the app sees the visitor. Create the bouncer before publishing, so a private tool is never briefly public.</p>
+          <figure class="diagram-card">
+            <svg class="diagram" viewBox="0 0 560 300" role="img" aria-label="Access bouncer diagram. A named person is checked and let through to the app. A stranger is turned away before reaching the app.">
+              <circle cx="66" cy="84" r="22" fill="var(--panel)" stroke="var(--teal)" stroke-width="3"/>
+              <path d="M66 106 v36 M42 122 h48 M66 142 l-18 30 M66 142 l18 30" stroke="var(--teal)" stroke-width="4" stroke-linecap="round" fill="none"/>
+              <text x="66" y="206" font-size="20" text-anchor="middle" class="s">Named person</text>
+              <path id="bouncerLine" class="flow" d="M104 116 H196" stroke="var(--teal)" stroke-width="6" stroke-linecap="round"/>
+              <circle r="8" fill="var(--teal)"><animateMotion dur="2s" repeatCount="indefinite"><mpath href="#bouncerLine"/></animateMotion></circle>
+              <rect x="204" y="52" width="150" height="128" rx="14" fill="var(--amber-soft)" stroke="var(--amber)" stroke-width="3"/>
+              <text x="279" y="104" font-size="23" text-anchor="middle" class="t">Access</text>
+              <text x="279" y="134" font-size="20" text-anchor="middle" class="s">the bouncer</text>
+              <text x="279" y="160" font-size="20" text-anchor="middle" class="s">checks the list</text>
+              <path d="M362 116 H440" stroke="var(--teal)" stroke-width="6" stroke-linecap="round"/>
+              <path d="M454 116 l-20 -12 v24 z" fill="var(--teal)"/>
+              <rect x="460" y="72" width="86" height="88" rx="12" fill="var(--teal-soft)" stroke="var(--teal)" stroke-width="3"/>
+              <text x="503" y="124" font-size="21" text-anchor="middle" class="t">App</text>
+              <circle cx="66" cy="252" r="16" fill="var(--panel)" stroke="var(--coral)" stroke-width="3"/>
+              <text x="100" y="232" font-size="20" class="s">Stranger: turned away</text>
+              <path d="M110 262 H330" stroke="var(--coral)" stroke-width="4" stroke-dasharray="3 8" stroke-linecap="round"/>
+              <path d="M338 250 L362 274 M362 250 L338 274" stroke="var(--coral)" stroke-width="5" stroke-linecap="round"/>
+            </svg>
+            <figcaption>Bouncer first, road second.</figcaption>
+          </figure>
+        </article>
+        <article class="card reveal">
+          <span class="tag tag-coral">Chapter 11</span>
+          <h3>Port map: before and after</h3>
+          <p>A port is a numbered door. Scanners knock on fresh servers all day. This guide ends with none open, on IPv4 and IPv6.</p>
+          <figure class="diagram-card">
+            <div class="port-labels"><span class="before">Before: doors open</span><span class="after">After: doors shut</span></div>
+            <div class="port-slider" id="portSlider">
+              <svg class="diagram" viewBox="0 0 560 300" role="img" aria-label="Before layer. A new server with six public doors open, labelled with port numbers, and scanners knocking.">
+                <rect x="150" y="52" width="260" height="190" rx="14" fill="var(--coral-soft)" stroke="var(--coral)" stroke-width="3"/>
+                <g fill="var(--panel)" stroke="var(--coral)" stroke-width="2.5">
+                  <rect x="176" y="78" width="56" height="66" rx="6"/><rect x="252" y="78" width="56" height="66" rx="6"/><rect x="328" y="78" width="56" height="66" rx="6"/>
+                  <rect x="176" y="160" width="56" height="66" rx="6"/><rect x="252" y="160" width="56" height="66" rx="6"/><rect x="328" y="160" width="56" height="66" rx="6"/>
+                </g>
+                <g font-size="20" text-anchor="middle" font-weight="700" fill="var(--coral)">
+                  <text x="204" y="118">22</text><text x="280" y="118">80</text><text x="356" y="118">443</text>
+                  <text x="204" y="200">3000</text><text x="280" y="200">5432</text><text x="356" y="200">8080</text>
+                </g>
+                <text x="168" y="280" font-size="20" text-anchor="middle" class="s">Scanners knock</text>
+              </svg>
+              <div class="after-layer" aria-hidden="true">
+              <svg class="diagram" viewBox="0 0 560 300">
+                <rect x="150" y="52" width="260" height="190" rx="14" fill="var(--teal-soft)" stroke="var(--teal)" stroke-width="3"/>
+                <rect x="244" y="92" width="72" height="112" rx="8" fill="var(--panel)" stroke="var(--teal)" stroke-width="3"/>
+                <path d="M244 120 H316 M244 148 H316 M244 176 H316" stroke="var(--teal)" stroke-width="2.5"/>
+                <path d="M236 84 L324 212 M324 84 L236 212" stroke="var(--coral)" stroke-width="5" stroke-linecap="round"/>
+                <path d="M40 110 H138" stroke="var(--teal)" stroke-width="7" stroke-linecap="round"/>
+                <path d="M152 110 l-22 -13 v26 z" fill="var(--teal)"/>
+                <text x="92" y="88" font-size="20" text-anchor="middle" font-weight="700" fill="var(--teal)">Corridor</text>
+                <path d="M410 110 H512" stroke="var(--amber)" stroke-width="7" stroke-linecap="round"/>
+                <path d="M410 110 l22 -13 v26 z" fill="var(--amber)"/>
+                <text x="468" y="88" font-size="20" text-anchor="middle" font-weight="700" fill="var(--amber)">Tunnel</text>
+                <text x="412" y="280" font-size="20" text-anchor="middle" class="s">IPv4 and IPv6 shut</text>
+              </svg>
+              </div>
+              <span class="divider" aria-hidden="true"></span>
+            </div>
+            <input class="port-range" id="portRange" type="range" min="0" max="100" value="50" aria-label="Compare the server before and after closing public doors. Move right to reveal the after state." />
+            <figcaption>Drag, or use arrow keys. Doors close last, after private paths are proven.</figcaption>
+          </figure>
+        </article>
+      </div>
+
+      <div class="grid3">
+        <article class="card reveal">
+          <span class="tag tag-blue">Chapter 12</span>
+          <h3>Backups you have tested</h3>
+          <p>A snapshot is not a backup. A backup you have never restored is a hope.</p>
+          <div class="blocks" role="img" aria-label="Backup picture. Three copies of your data, on two kinds of storage, with one copy outside the server, plus one timed restore drill.">
+            <div class="block blue"><span class="n">3</span><div><b>Three copies</b><span>Of the data that matters</span></div></div>
+            <div class="block blue"><span class="n">2</span><div><b>Two kinds of storage</b><span>So one failure cannot take all</span></div></div>
+            <div class="block blue"><span class="n">1</span><div><b>One outside the server</b><span>Safe if the server is lost</span></div></div>
+            <div class="block"><span class="n">&#10003;</span><div><b>One timed restore drill</b><span>Restore it once, for real, and time it</span></div></div>
+          </div>
+        </article>
+
+        <article class="card reveal">
+          <span class="tag tag-teal">Chapter 13</span>
+          <h3>A care calendar you can keep</h3>
+          <p>Small jobs on a rhythm beat a yearly panic.</p>
+          <div class="blocks" role="img" aria-label="Care calendar picture. Daily automatic security updates, weekly checks, monthly restore test and disk check, and a yearly review of accounts and plans.">
+            <div class="block"><span class="n">D</span><div><b>Daily</b><span>Automatic security updates</span></div></div>
+            <div class="block"><span class="n">W</span><div><b>Weekly</b><span>A short look at health and space</span></div></div>
+            <div class="block amber"><span class="n">M</span><div><b>Monthly</b><span>Restore test, disk check, checker run</span></div></div>
+            <div class="block blue"><span class="n">Y</span><div><b>Yearly</b><span>Review accounts, plans, and prices</span></div></div>
+          </div>
+        </article>
+
+        <article class="card reveal">
+          <span class="tag tag-coral">Chapter 14</span>
+          <h3>Locked out? Climb the ladder</h3>
+          <p>Easiest rung first, for a tired or stressed day.</p>
+          <div class="blocks" role="img" aria-label="Lockout ladder picture. Steps back in, in order: the second terminal you kept open, the provider console, the Tailscale admin console, then a rebuild from backup.">
+            <div class="block"><span class="n">1</span><div><b>Second terminal</b><span>The login you kept open</span></div></div>
+            <div class="block"><span class="n">2</span><div><b>Provider console</b><span>Your host has a side door</span></div></div>
+            <div class="block amber"><span class="n">3</span><div><b>Tailscale console</b><span>Fix devices and policy</span></div></div>
+            <div class="block coral"><span class="n">4</span><div><b>Rebuild from backup</b><span>The last rung, and it works</span></div></div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="chapters" aria-labelledby="chapters-h">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <h2 id="chapters-h">All 17 chapters</h2>
+        <p>Chapters 1 to 14 are the main path. Times are a careful first run estimate.</p>
+      </div>
+      <div class="chapters" id="chapterList"></div>
+    </div>
+  </section>
+
+  <section id="checker" aria-labelledby="checker-h">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <h2 id="checker-h">A checker that only reads</h2>
+        <p>One script reports on ports, firewall, logins, corridor, and tunnel. It changes nothing and cannot lock you out.</p>
+      </div>
+      <div class="checker-grid">
+        <article class="card reveal">
+          <h3>Plain answers, with the chapter named</h3>
+          <p>Each line is PASS, WARN, FAIL, or SKIP, with the chapter named. SKIP means it could not look.</p>
+          <div class="cta">
+            <a class="btn btn-teal" href="https://github.com/ArchibongHQ/secure-vps-tailscale-cloudflare-tunnel/blob/main/scripts/check-server.sh">Read the checker script</a>
+            <a class="btn btn-ghost" href="https://github.com/ArchibongHQ/secure-vps-tailscale-cloudflare-tunnel/blob/main/docs/13-daily-care.md">Chapter 13: run it</a>
+          </div>
+        </article>
+        <div class="terminal reveal" role="img" aria-label="Sample checker output. A command runs the checker. Lines report PASS for the firewall and login settings, WARN for a service listening on every address, and FAIL for a public web port still open.">
+          <div class="dots" aria-hidden="true"><i></i><i></i><i></i></div><span class="example-tag">Example output</span>
+          <p class="cmd">$ bash scripts/check-server.sh</p>
+          <p><span class="pass">PASS</span> Host firewall is active and denies incoming traffic by default (chapter 11).</p>
+          <p><span class="pass">PASS</span> Password login and direct root login are off (chapter 5).</p>
+          <p><span class="warn">WARN</span> A service listens on every network address, so the firewall must block it (chapter 8).</p>
+          <p><span class="fail">FAIL</span> Port 443 is open to everyone, so a web service there would be public (chapters 9 and 11).</p>
+          <p>Sample output, shortened. Your server will say its own truth.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="questions" aria-labelledby="questions-h">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <h2 id="questions-h">Questions, answered plainly</h2>
+        <p>Tap a question to open it.</p>
+      </div>
+      <div class="faq reveal">
+        <details><summary>Will this make my server safe?</summary><p>No honest guide can promise that. Strangers cannot knock on your ports, and a weak app or stolen account can still hurt you.</p></details>
+        <details><summary>What will it cost each month?</summary><p>Chapter 1 prices real plans with a checked date, tax, domain, backups, and your time included. Check the final order total before you pay.</p></details>
+        <details><summary>Do I need a domain name?</summary><p>Only for Door 2 and Door 3 apps. Door 1 needs no domain and no Cloudflare account.</p></details>
+        <details><summary>Which Ubuntu should I choose?</summary><p>Ubuntu 24.04 LTS, because every tool in the guide is reported to support it, checked on 21 December 2026.</p></details>
+        <details><summary>What if I lock myself out?</summary><p>Climb the chapter 14 ladder: second terminal, provider console, Tailscale console, rebuild from backup.</p></details>
+        <details><summary>Has the guide been proven on a real server?</summary><p>Not yet end to end on a fresh server. It rests on official documentation, dated reports, and local tests.</p></details>
+      </div>
+
+      <div class="download reveal">
+        <div>
+          <h2>Take the whole guide with you</h2>
+          <p>All 17 chapters, diagrams, placeholder example configs, and the read-only checker. Corrections land in the repository first.</p>
+        </div>
+        <div class="cta">
+          <a class="btn btn-solid" href="https://github.com/ArchibongHQ/secure-vps-tailscale-cloudflare-tunnel/releases/tag/v0.1.0">Download guide pack</a>
+          <a class="btn btn-ghost" href="https://github.com/ArchibongHQ/secure-vps-tailscale-cloudflare-tunnel">Open the repository</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p><strong>Secure VPS</strong> is a free beginner guide under the MIT licence. Examples use placeholders such as <code>example.com</code> only.</p>
+    <p>Maintainer: Peter Archibong (ArchibongHQ). Facts checked on 21 December 2026. Check official pages before you pay or click.</p>
+  </div>
+</footer>
+
+<script>
+(function(){
+  "use strict";
+  var BASE = "https://github.com/ArchibongHQ/secure-vps-tailscale-cloudflare-tunnel/blob/main/docs/";
+
+  /* Chapter cards: true titles and files from the repository. */
+  var icons = {
+    picture:'<rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="10" r="2"/><path d="M3 17l5-4 4 3 4-4 5 5"/>',
+    doors:'<path d="M5 21V4a1 1 0 0 1 1-1h8a1 1 0 0 1 1 1v17"/><path d="M3 21h18"/><circle cx="12" cy="12" r="1"/>',
+    cart:'<circle cx="9" cy="20" r="1.6"/><circle cx="17" cy="20" r="1.6"/><path d="M3 4h2l2.4 11h10.4l2-8H6"/>',
+    server:'<rect x="4" y="4" width="16" height="7" rx="2"/><rect x="4" y="13" width="16" height="7" rx="2"/><path d="M8 7.5h.01M8 16.5h.01"/>',
+    key:'<circle cx="8" cy="15" r="4.5"/><path d="M11.5 11.5L20 3M16 7l3 3M13.5 9.5l2.5 2.5"/>',
+    corridor:'<path d="M4 20L10 6h4l6 14"/><path d="M12 6v14M7.5 13h9"/>',
+    oneway:'<path d="M4 8h13M13 4l4 4-4 4"/><path d="M20 17H9M11 21l-4-4 4-4" opacity=".45"/><path d="M5 14l4 6M9 14l-4 6"/>',
+    app:'<rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M8 7.5h.01M11 7.5h.01"/>',
+    phone:'<path d="M5 4h4l2 5-2.5 1.5a12 12 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/>',
+    shield:'<path d="M12 3l7 3v6c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6z"/><path d="M9 12l2 2 4-4"/>',
+    lock:'<rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/><circle cx="12" cy="15.5" r="1.4"/>',
+    backup:'<ellipse cx="12" cy="6" rx="7" ry="3"/><path d="M5 6v12c0 1.7 3.1 3 7 3s7-1.3 7-3V6"/><path d="M5 12c0 1.7 3.1 3 7 3s7-1.3 7-3"/>',
+    calendar:'<rect x="4" y="6" width="16" height="14" rx="2"/><path d="M4 11h16M8 3v5M16 3v5M8 15h3"/>',
+    ladder:'<path d="M8 3v18M16 3v18M8 8h8M8 13h8M8 18h8"/>',
+    grid:'<rect x="4" y="4" width="7" height="7" rx="1.5"/><rect x="13" y="4" width="7" height="7" rx="1.5"/><rect x="4" y="13" width="7" height="7" rx="1.5"/><rect x="13" y="13" width="7" height="7" rx="1.5"/>',
+    compass:'<circle cx="12" cy="12" r="9"/><path d="M15.5 8.5l-2 5-5 2 2-5z"/>',
+    book:'<path d="M5 4h13a1 1 0 0 1 1 1v15H6a1 1 0 0 1-1-1z"/><path d="M5 19a1 1 0 0 1 1-1h13M9 8h6"/>'
+  };
+  var chapters = [
+    ["The big picture","What a VPS is, and who does which job","01-the-big-picture.md","picture","12 minute read","Easy reading"],
+    ["Three doors","Decide who may enter each room","02-three-doors.md","doors","7 minute read","Easy reading"],
+    ["Before you buy","Accounts, key, and recovery ready first","03-before-you-buy.md","cart","15 minute read","Careful steps"],
+    ["Create the VPS","Rent the house, choose its starting shape","04-create-the-vps.md","server","13 minute read","Careful steps"],
+    ["First login and hardening","Named admin, key login, passwords off","05-first-login-hardening.md","key","15 minute read","Careful steps"],
+    ["Tailscale, your private corridor","Your devices reach the server privately","06-tailscale-corridor.md","corridor","14 minute read","Guided steps"],
+    ["Lock the corridor one way","You can start connections. It cannot","07-lock-the-corridor.md","oneway","15 minute read","Careful steps"],
+    ["Run one small app first","Prove where your app listens","08-run-one-small-app.md","app","16 minute read","Guided steps"],
+    ["Cloudflare Tunnel, the outbound phone line","Visitors arrive without knocking","09-cloudflare-tunnel.md","phone","13 minute read","Guided steps"],
+    ["Cloudflare Access, the bouncer","Named people only, checked before entry","10-cloudflare-access.md","shield","16 minute read","Careful steps"],
+    ["Close the public doors","Shut every public inbound door, then prove it","11-close-the-public-doors.md","lock","16 minute read","Careful steps"],
+    ["Backups that you have tested","Copies elsewhere, restore drill done","12-tested-backups.md","backup","26 minute read","Guided steps"],
+    ["Daily care","Small checks on a calendar","13-daily-care.md","calendar","13 minute read","Easy reading"],
+    ["When you lock yourself out","A calm ladder back in","14-lockout-recovery.md","ladder","12 minute read","Easy reading"],
+    ["Optional: Coolify","Clicks instead of commands, kept private","15-optional-coolify.md","grid","19 minute read","Optional"],
+    ["Appendix: Headscale","Run your own control server, tradeoffs plain","16-appendix-headscale.md","compass","11 minute read","Appendix"],
+    ["Glossary and checklists","Every term in one line, printable checks","17-glossary-and-checklists.md","book","13 minute read","Reference"]
+  ];
+  var list = document.getElementById("chapterList");
+  var groups = {0:"Start here", 2:"Build it safely", 8:"Publish and close the doors", 11:"Keep it alive", 14:"Optional and reference"};
+  chapters.forEach(function(c, i){
+    if (groups[i]) {
+      var gh = document.createElement("h3");
+      gh.className = "group-head"; gh.textContent = groups[i];
+      list.appendChild(gh);
+    }
+    var a = document.createElement("a");
+    a.className = "chap reveal";
+    a.href = BASE + c[2];
+    a.setAttribute("aria-label", "Chapter " + (i + 1) + ": " + c[0] + ". " + c[1]);
+    a.innerHTML =
+      '<span class="top"><span class="icon" aria-hidden="true"><svg viewBox="0 0 24 24">' + icons[c[3]] + '</svg></span>' +
+      '<span class="num">Chapter ' + (i + 1) + ' of 17</span></span>' +
+      '<h3></h3><p></p>' +
+      '<span class="chips"><span class="chip"></span><span class="chip diff"></span></span>';
+    a.querySelector("h3").textContent = c[0];
+    a.querySelector("p").textContent = c[1];
+    var chips = a.querySelectorAll(".chip");
+    chips[0].textContent = c[4];
+    chips[1].textContent = c[5];
+    list.appendChild(a);
+  });
+
+  /* Three doors picker. */
+  var doors = {
+    "1": {
+      title: "Door 1: Tailscale alone",
+      text: "Your devices reach the app through the private corridor. The app never gets a public address, so strangers have nothing to knock on.",
+      path: "Your laptop and phone, through Tailscale, to your app",
+      from: "Your device", fromSub: "laptop, phone", mid: "Tailscale", midSub: "private corridor",
+      caption: "No public address at all", color: "var(--teal)", soft: "var(--teal-soft)",
+      label: "Door diagram. A private corridor runs from your device to the app, with no public address.",
+      links: [["Chapter 6: build the corridor", "06-tailscale-corridor.md"], ["Chapter 7: lock it one way", "07-lock-the-corridor.md"]]
+    },
+    "2": {
+      title: "Door 2: Tunnel plus Access",
+      text: "The tunnel gives the app a web address. Access checks each named person before the app sees them. Create the bouncer before you publish the hostname, so the tool is never briefly public.",
+      path: "Named person, checked by Access, down the tunnel, to your app",
+      from: "Named person", fromSub: "in a browser", mid: "Access first", midSub: "then the tunnel",
+      caption: "Bouncer before road, always", color: "var(--amber)", soft: "var(--amber-soft)",
+      label: "Door diagram. A named person is checked by Access first, then travels down the tunnel to the app.",
+      links: [["Chapter 10: the bouncer", "10-cloudflare-access.md"], ["Chapter 9: the tunnel", "09-cloudflare-tunnel.md"]]
+    },
+    "3": {
+      title: "Door 3: Tunnel plus the app login",
+      text: "The app is public on purpose, so its own login handles accounts and strangers will test it. Keep admin pages at Door 1 or Door 2, even when the front page is public.",
+      path: "Anyone, through Cloudflare, down the tunnel, to your app",
+      from: "Anyone", fromSub: "on the internet", mid: "Tunnel", midSub: "plus app login",
+      caption: "Built for strangers, cared for daily", color: "var(--blue)", soft: "var(--blue-soft)",
+      label: "Door diagram. Anyone on the internet travels through the tunnel to the app, and the app login handles accounts.",
+      links: [["Chapter 9: the tunnel", "09-cloudflare-tunnel.md"], ["Chapter 1: honest safety", "01-the-big-picture.md"]]
+    }
+  };
+  var opts = document.querySelectorAll(".door-opt");
+  function setDoor(key){
+    var d = doors[key];
+    opts.forEach(function(b){ var on = b.getAttribute("data-door") === key; b.setAttribute("aria-checked", on ? "true" : "false"); b.tabIndex = on ? 0 : -1; });
+    document.getElementById("doorTitle").textContent = d.title;
+    document.getElementById("doorText").textContent = d.text;
+    document.getElementById("doorPath").textContent = d.path;
+    document.getElementById("doorFrom").textContent = d.from;
+    document.getElementById("doorFromSub").textContent = d.fromSub;
+    var mid = document.getElementById("doorMid");
+    mid.textContent = d.mid; mid.setAttribute("fill", d.color);
+    document.getElementById("doorMidSub").textContent = d.midSub;
+    document.getElementById("doorCaption").textContent = d.caption;
+    document.getElementById("doorLine").setAttribute("stroke", d.color);
+    document.getElementById("doorPacket").setAttribute("fill", d.color);
+    var shape = document.getElementById("doorShape");
+    shape.setAttribute("fill", d.soft); shape.setAttribute("stroke", d.color);
+    document.getElementById("doorKnob").setAttribute("fill", d.color);
+    document.getElementById("doorSvg").setAttribute("aria-label", d.label);
+    var holder = document.getElementById("doorLinks");
+    holder.innerHTML = "";
+    d.links.forEach(function(l){
+      var a = document.createElement("a");
+      a.href = BASE + l[1]; a.textContent = l[0];
+      holder.appendChild(a);
+    });
+  }
+  opts.forEach(function(b, i){
+    b.addEventListener("click", function(){ setDoor(b.getAttribute("data-door")); });
+    b.addEventListener("keydown", function(e){
+      if (e.key !== "ArrowRight" && e.key !== "ArrowLeft" && e.key !== "ArrowDown" && e.key !== "ArrowUp") return;
+      e.preventDefault();
+      var step = (e.key === "ArrowRight" || e.key === "ArrowDown") ? 1 : -1;
+      var next = opts[(i + step + opts.length) % opts.length];
+      setDoor(next.getAttribute("data-door")); next.focus();
+    });
+  });
+  setDoor("1");
+
+  /* Port map before and after slider. */
+  var portRange = document.getElementById("portRange");
+  var portSlider = document.getElementById("portSlider");
+  portRange.addEventListener("input", function(){
+    portSlider.style.setProperty("--split", portRange.value + "%");
+  });
+
+  /* Motion control: pause button in layout space, offscreen diagrams pause,
+     reduced motion respected. Content stays visible in every state. */
+  var pauseBtn = document.getElementById("pauseBtn");
+  var pauseLabel = document.getElementById("pauseLabel");
+  var reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var motionOn = !reduced;
+  var svgs = Array.prototype.slice.call(document.querySelectorAll("svg.diagram"));
+  var visible = new Set();
+  function applyMotion(){
+    document.body.classList.toggle("motion-off", !motionOn);
+    pauseBtn.setAttribute("aria-pressed", motionOn ? "false" : "true");
+    pauseLabel.textContent = motionOn ? "Pause motion" : "Play motion";
+    svgs.forEach(function(s){
+      if (motionOn && !document.hidden && visible.has(s)) { if (s.unpauseAnimations) s.unpauseAnimations(); }
+      else if (s.pauseAnimations) { s.pauseAnimations(); }
+    });
+  }
+  pauseBtn.addEventListener("click", function(){ motionOn = !motionOn; applyMotion(); });
+  document.addEventListener("visibilitychange", applyMotion);
+  var themeBtn = document.getElementById("themeBtn");
+  themeBtn.addEventListener("click", function(){
+    var dark = document.documentElement.getAttribute("data-theme") === "dark" ||
+      (!document.documentElement.hasAttribute("data-theme") && window.matchMedia("(prefers-color-scheme: dark)").matches);
+    document.documentElement.setAttribute("data-theme", dark ? "light" : "dark");
+    themeBtn.textContent = dark ? "Dark theme" : "Light theme";
+    themeBtn.setAttribute("aria-pressed", dark ? "false" : "true");
+  });
+  if ("IntersectionObserver" in window) {
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(e){
+        if (e.isIntersecting) visible.add(e.target); else visible.delete(e.target);
+      });
+      applyMotion();
+    }, { rootMargin: "80px" });
+    svgs.forEach(function(s){ io.observe(s); });
+  } else {
+    svgs.forEach(function(s){ visible.add(s); });
+  }
+  applyMotion();
+
+  /* Scroll reveals enhance only. Anything already on screen stays visible. */
+  var revealEls = Array.prototype.slice.call(document.querySelectorAll(".reveal"));
+  if (!reduced && "IntersectionObserver" in window) {
+    var pending = revealEls.filter(function(el){
+      return el.getBoundingClientRect().top > window.innerHeight * 0.92;
+    });
+    pending.forEach(function(el){ el.classList.add("reveal-pending"); });
+    var rio = new IntersectionObserver(function(entries){
+      entries.forEach(function(e){
+        if (e.isIntersecting) {
+          e.target.classList.remove("reveal-pending");
+          e.target.classList.add("reveal-in");
+          rio.unobserve(e.target);
+        }
+      });
+    }, { rootMargin: "0px 0px -6% 0px" });
+    pending.forEach(function(el){ rio.observe(el); });
+    setTimeout(function(){
+      pending.forEach(function(el){ el.classList.remove("reveal-pending"); });
+    }, 4000);
+  }
+})();
+</script>
+</body>
+</html>

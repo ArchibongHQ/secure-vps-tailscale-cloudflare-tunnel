@@ -4,7 +4,9 @@ All notable changes to this guide are recorded here. The format follows Keep a C
 
 ## [Unreleased]
 
-Nothing yet.
+### Added
+
+- Public website home at https://secure-vps-guide.pages.dev/ on Cloudflare Pages, serving the exact merged `website/index.html` bytes. README, website note, and roadmap now state the live address. Guide chapters, checker, and examples are unchanged, so release v0.2.0 still stands as the current guide pack.
 
 ## [0.2.0] - 2026-12-22
 

@@ -4,6 +4,6 @@
 
 The file in this folder matches the reviewed website copy exactly. If the two ever differ, that difference is a defect to fix, not a version to keep.
 
-This repository holds source only. Nothing here deploys itself. A public website home, such as a static host, is a separate owner decision after the finished site is approved. Until then, open `index.html` in a browser to review it locally.
+The public home is [https://secure-vps-guide.pages.dev/](https://secure-vps-guide.pages.dev/) on Cloudflare Pages, serving the exact merged `index.html` bytes from this folder. Corrections land in this repository first, then the public copy is redeployed from the merged source. You can also open `index.html` in a browser to review it locally.
 
 The page loads fonts from Google Fonts when online and falls back to system fonts offline. It sets no cookies, runs no analytics, and sends no data anywhere. Chapter and download links point at this repository and its releases.

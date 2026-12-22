@@ -10,7 +10,7 @@ Tailscale has two parts, and it helps to separate them. The first part is the co
 
 In the main path of this guide, Tailscale runs that control server for you. Headscale is an open source program that lets you run the control server yourself. Open source means the code is public and free to use and inspect. Your devices still run the official Tailscale apps. They simply report to your control server instead of the hosted one, and traffic still flows device to device.
 
-This appendix is concept only. It prints no install commands, on purpose. The reasons are given below, and they are honest ones: the feature list rests partly on secondary reports, and no Headscale install was tested while this guide was prepared.
+This appendix is concept only. It prints no install commands, on purpose. The scope, web interface, relay default, requirements, and backup facts below now come from official Headscale pages read on 21 and 22 December 2026. The feature gaps and the latest release wording still rest on secondary reports, because the official features page text read on 22 December 2026 did not show its tick marks, and no Headscale install was tested while this guide was prepared.
 
 ## Why we do this
 
@@ -35,16 +35,13 @@ The same page gives the standard layout. Headscale runs as a dedicated local use
 
 Backup is not optional, because the state is the product. The official upgrade page, read on 21 December 2026, gives this order. Read the release announcement. Stop Headscale. Create a backup. Update by the same install method. Compare configuration. Start again. Upgrades should move one stable minor version at a time, without skipping. For a standard installation, the backup must cover the configuration file `/etc/headscale/config.yaml` and the data directory `/var/lib/headscale`, which holds the SQLite database at `/var/lib/headscale/db.sqlite`. Lose those, and your devices lose their phone book. Source: https://headscale.net/stable/setup/upgrade/ (read on 21 December 2026).
 
-One version fact, carefully labelled. The official release page for v0.29.8 was read on 21 December 2026. It states a minimum supported Tailscale client version of v1.80.0. Secondary reports describe v0.29.8, released on 26 November 2026, as the latest stable release that month. That latest wording is secondary. Check the official releases page yourself before relying on it: https://github.com/juanfont/headscale/releases/tag/v0.29.8 (read on 21 December 2026).
+One version fact, carefully labelled. The official release page for v0.29.8 was read on 21 December 2026. It states a minimum supported Tailscale client version of v1.80.0. Secondary reports, checked again on 22 December 2026, describe v0.29.8, released on 26 November 2026, as the latest stable release that month. That latest wording is secondary. Check the official releases page yourself before relying on it: https://github.com/juanfont/headscale/releases/tag/v0.29.8 (read on 21 December 2026).
 
 ## The tradeoffs, with secondary facts labelled
 
-Some widely reported facts could not be confirmed on official pages while this guide was prepared. They are labelled secondary here. Treat them as leads to check, not as proven.
+Official Headscale pages read on 22 December 2026 say Headscale implements a narrow scope, a single Tailscale network, suitable for personal use or a small open-source organisation. The official stable web interface page says Headscale does not provide a built-in web interface, and community interfaces are not maintained by the authors. The official stable DERP page says the embedded relay server is disabled by default, Tailscale relay servers are included by default, and removing them with `urls: []` creates a single point of failure. The official stable features page lists MagicDNS, tags, subnet routers, exit nodes, ACLs, grants, Tailscale SSH, and policy tests as supported.
 
-- Secondary reports say Headscale serves a single tailnet, meaning one private network. They say it is aimed at personal use and small organisations.
-- They say there is no built-in web admin console. Administration happens from the command line or through community tools.
-- They report feature gaps against the hosted service. These include no Funnel, the hosted feature that publishes a device to the public internet, and no network flow logs.
-- They also say relay servers still default to the public Tailscale relays unless you run your own. So self-hosting the phone book does not by itself remove every hosted piece.
+Reports say the gaps against the hosted service include no Funnel, the hosted feature that publishes a device to the public internet, and no network flow logs. That gap wording is reported, because the official features page text read on 22 December 2026 listed those items with issue links but did not show whether they were ticked. Treat reported facts as leads to check, not as proven.
 
 Notice what those reports mean for a beginner even if every detail shifts. One network, command line administration, and a feature list you must recheck each release are fine for a hobbyist who enjoys this work. They are a tax on a first-time server owner whose real goal is one app running safely. The hosted path in chapters 6 and 7 gives you a web console, a policy editor with tests, and a company whose job is keeping the phone book awake.
 

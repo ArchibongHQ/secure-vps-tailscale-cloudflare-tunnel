@@ -24,4 +24,4 @@ jobs:
         run: bash tests/test-check-server.sh
 
       - name: Lint the shell scripts
-        run: shellcheck scripts/check-server.sh tests/test-check-server.sh
+        run: shellcheck scripts/check-server.sh scripts/fresh-server-test.sh tests/test-check-server.sh

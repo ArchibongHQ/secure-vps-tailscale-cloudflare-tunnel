@@ -1,4 +1,4 @@
-<!-- secure-vps: v0.1.0 | readme structure adopted from the master README template, 2026-12-21 -->
+<!-- secure-vps: v0.2.0 | readme structure adopted from the master README template, 2026-12-21 -->
 
 <div align="center">
 
@@ -9,7 +9,7 @@
 Words in that sentence, in plain form: a VPS (virtual private server) is a rented slice of a real computer in a data centre. Linux is the operating system, the base software that runs programs. Tailscale is the private corridor between your own devices and the server. Cloudflare Tunnel is the outbound phone line your server opens to Cloudflare, so visitors arrive without knocking on the server. A public inbound port is a numbered door other computers use to start a connection to yours. This guide keeps those doors shut.
 
 [![Licence: MIT](https://img.shields.io/badge/licence-MIT-blue.svg)](LICENSE)
-[![Release: v0.1.0](https://img.shields.io/badge/release-v0.1.0-green.svg)](../../releases)
+[![Release: v0.2.0](https://img.shields.io/badge/release-v0.2.0-green.svg)](../../releases)
 [![Chapters: 17](https://img.shields.io/badge/chapters-17-informational.svg)](#chapters)
 
 [Start at chapter 1](docs/01-the-big-picture.md) · [Quick Start](#quick-start) · [Chapters](#chapters) · [Glossary](docs/17-glossary-and-checklists.md) · [Checker](#checker) · [Examples](examples/README.md) · [Contributing](CONTRIBUTING.md)
@@ -20,7 +20,7 @@ Words in that sentence, in plain form: a VPS (virtual private server) is a rente
 
 </div>
 
-**Status:** v0.1.0, first release. Seventeen chapters, three example configs (a config is a settings file), and one read-only checker script with tests. Facts checked against official documentation and dated secondary reports on 21 December 2026.
+**Status:** v0.2.0. Seventeen chapters, three example configs (a config is a settings file), one read-only checker script with tests, a picture-first website source in [`website/`](website/README.md), and a fresh-server test script that is still unrun on a real server. Facts checked against official documentation and dated secondary reports on 21 and 22 December 2026.
 
 **Honest limit, before you buy anything:** this release has not yet been run end to end on a fresh server. It was checked against official documentation, dated secondary reports, and local tests. Follow the check in each chapter. Keep a second terminal open during risky steps. Prices, free plan limits, and dashboard labels change, so the chapters date every number and tell you to check the official page before you pay or click.
 
@@ -32,6 +32,8 @@ Words in that sentence, in plain form: a VPS (virtual private server) is a rente
 | Chapter 17, glossary and checklists | Glossary, checklists, and the full honesty note |
 | Example configs in [`examples/`](examples/README.md) | Ready, placeholders only |
 | Checker in [`scripts/check-server.sh`](scripts/check-server.sh) | Ready, read-only, tests in [`tests/`](tests/test-check-server.sh) |
+| Website source in [`website/`](website/README.md) | Built and reviewed, not published to a public home yet |
+| Fresh-server test in [`scripts/fresh-server-test.sh`](scripts/fresh-server-test.sh) | Draft, read-only default, unrun on a real server |
 
 **Try it:** read [chapter 1](docs/01-the-big-picture.md) and [chapter 2](docs/02-three-doors.md) first. Decide who needs access. Then follow the chapters in order. You do not need to clone anything yet. A clone is a copy of this guide folder on your own machine. The checker runs on your server after setup, not on your laptop before you have a server. Running it on a laptop would report on the laptop, which teaches the wrong lesson. Chapter 13 gives the exact steps to get the checker onto the server. Keep the [glossary in chapter 17](docs/17-glossary-and-checklists.md) open while you read. It explains every term in one line.
 
@@ -48,6 +50,8 @@ Words in that sentence, in plain form: a VPS (virtual private server) is a rente
 - [Quick Start](#quick-start)
 - [Standard Procedure](#standard-procedure)
 - [Checker](#checker)
+- [Website](#website)
+- [Test It on a Fresh Server](#test-it-on-a-fresh-server)
 - [Examples](#examples)
 - [What It Will Not Do](#what-it-will-not-do)
 - [Configuration and Privacy](#configuration-and-privacy)
@@ -217,6 +221,24 @@ Its safety promise has four parts. It only reads, so it cannot lock you out. It 
 
 Honest limits, stated in the output too: it cannot prove public reachability, because it cannot see your provider firewall and makes no connections from outside. It cannot prove Tailscale isolation, because that policy lives in the Tailscale admin console. It does not test Cloudflare Access, judge your app, or check backups. The chapters pair it with human tests for each of those.
 
+## Website
+
+[`website/index.html`](website/index.html) is the picture-first front door to this guide in one file: the house picture, the three-doors picker, the tunnel and bouncer pictures, the port map, and a card for each chapter. It holds about thirteen hundred visible words against the full guide, and every card links into the chapters here, which stay the source of truth.
+
+This repository holds source only, so nothing deploys itself. Open the file in a browser to review it locally. A public website home is a separate owner decision after the finished site is approved.
+
+## Test It on a Fresh Server
+
+The guide has not yet been run end to end on a fresh server. The checker tests pass in continuous integration, and the example config files parse, but a real Ubuntu 24.04 VPS is the only place that can prove the chapter steps in order.
+
+[`scripts/fresh-server-test.sh`](scripts/fresh-server-test.sh) is a read-only draft for that run, clearly labelled unrun on a real server. Copy it to a throwaway Ubuntu 24.04 VPS that you can delete afterwards, read it once, then run it before the guide setup and again after:
+
+```bash
+bash scripts/fresh-server-test.sh
+```
+
+It prints PASS, FAIL, WARN, and SKIP lines that mirror the chapters, then a summary. It does not harden the server, install anything, change any setting, or ask for a password. Two optional steps are marked OPTIONAL in the file and default to off. Leave both off unless you have read the marked block and the server is truly throwaway. A SKIP line is not a pass. Each SKIP names the human check that still proves that part, such as a real test login or a restore of one backed-up file.
+
 ## Examples
 
 Three example configs live in [`examples/`](examples/README.md), with a README that explains each one, what to replace, and what never to commit:
@@ -252,6 +274,8 @@ Your server is a different matter, and the guide treats it plainly. Tailscale an
 | [`docs/`](docs/) | The seventeen chapters, plus original diagrams in `docs/images/` |
 | [`examples/`](examples/README.md) | Three placeholder configs, explained |
 | [`scripts/check-server.sh`](scripts/check-server.sh) | The read-only checker |
+| [`scripts/fresh-server-test.sh`](scripts/fresh-server-test.sh) | Read-only fresh-server test draft, unrun on a real server |
+| [`website/`](website/README.md) | Picture-first website source, not published yet |
 | [`tests/test-check-server.sh`](tests/test-check-server.sh) | Checker tests with stub tools and fixture configs |
 | [`CONTRIBUTING.md`](CONTRIBUTING.md) | How to propose a fix or a chapter change |
 | [`SECURITY.md`](SECURITY.md) | How to report a security problem in the guide or checker |
@@ -286,10 +310,12 @@ Rules for changing the guide itself:
 | Item | State |
 |---|---|
 | Seventeen chapters, examples, checker, and tests | Done in v0.1.0 |
+| Picture-first website source in this repo | Done in v0.2.0, public home not published yet |
 | Fresh-server test run of the full main path, gaps named | Next, before any stronger claim |
-| Recheck Tailscale and Coolify facts on official pages | Next, dated in the chapters |
+| Recheck Tailscale facts on official pages | Next, official pages refused reads on 21 and 22 December 2026 |
+| Recheck Coolify and Headscale facts on official pages | Done 22 December 2026, dated in the chapters |
 | Move the main path to a newer Ubuntu LTS when every tool supports it | Planned, evidence first |
-| Public guide website | Planned, only after the guide itself is approved |
+| Public guide website | Source ready in v0.2.0, public home only after owner approval |
 | More sample apps beyond the hello app | As needed, beginner size only |
 
 Roadmap items are intentions, not promises. The status table at the top of this file is the source of truth for what works today.

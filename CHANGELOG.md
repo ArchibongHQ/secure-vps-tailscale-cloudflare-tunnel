@@ -6,6 +6,28 @@ All notable changes to this guide are recorded here. The format follows Keep a C
 
 Nothing yet.
 
+## [0.2.0] - 2026-12-22
+
+### Added
+
+- Picture-first website source in `website/`, one self-contained file matching the reviewed copy byte for byte, with a short note on local review. Nothing deploys from this repository, and no public website home is published yet.
+- `scripts/fresh-server-test.sh`, a read-only test draft for a throwaway Ubuntu 24.04 server, clearly labelled unrun on a real server, with optional changing steps defaulting to off.
+- README website and fresh-server sections, current status table, and roadmap.
+
+### Changed
+
+- Provider prices rechecked on 22 December 2026. Vultr, Linode, and Hetzner rows now state what official feeds and pages showed that day, with reported figures still labelled reported.
+- Coolify minimum size, ports, first administrator option, and root SSH shape now cite official Coolify pages read on 22 December 2026. The candidate root SSH setting stays labelled unproven.
+- Headscale scope, web interface, and relay default now cite official Headscale pages. Feature gaps and latest release wording stay labelled reported.
+- Tailscale facts stay labelled reported. Official Tailscale pages refused direct reads on 21 and 22 December 2026, and the chapters now say so with dates.
+- Cloudflare Zero Trust free plan limits read again on 22 December 2026, with the checked date updated.
+
+### Honest limits at this release
+
+- The guide path has still not been run end to end on a fresh server. The fresh-server script is ready for that run and claims no result.
+- Tailscale policy syntax, console labels, key expiry, port lists, and free plan limits rest on dated secondary reporting until an official page can be read or a throwaway tailnet test proves them.
+- Prices, free plan limits, and dashboard labels change. Every dated claim names its checked date. Confirm on the official page before you pay or click.
+
 ## [0.1.0] - 2026-12-21
 
 First public release.

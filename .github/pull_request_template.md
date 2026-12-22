@@ -30,7 +30,7 @@ Closes #
 
 ```bash
 bash tests/test-check-server.sh
-shellcheck scripts/check-server.sh tests/test-check-server.sh
+shellcheck scripts/check-server.sh scripts/fresh-server-test.sh tests/test-check-server.sh
 ```
 
 - [ ] Checker tests pass.

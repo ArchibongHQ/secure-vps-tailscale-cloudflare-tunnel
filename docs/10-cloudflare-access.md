@@ -89,7 +89,7 @@ Remove any app account you do not recognise, and turn off open sign-up if the ap
 
 ### Step 5: Note the free plan limits, with the date
 
-At the time this guide was checked, on 21 December 2026, Cloudflare's Zero Trust free plan covered up to 50 users and kept Access logs for up to 24 hours. Plans change, so treat those numbers as a dated snapshot, not a promise. Check the current limits on the official plans page before you rely on them: https://www.cloudflare.com/plans/zero-trust-services/
+At the time this guide was checked, on 22 December 2026, Cloudflare's Zero Trust free plan covered up to 50 users and kept Access logs for up to 24 hours. Plans change, so treat those numbers as a dated snapshot, not a promise. Check the current limits on the official plans page before you rely on them: https://www.cloudflare.com/plans/zero-trust-services/
 
 Why this matters: 50 named people is plenty for a personal tool. The short log window matters more, so check logs soon after anything looks wrong.
 

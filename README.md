@@ -20,7 +20,7 @@ Words in that sentence, in plain form: a VPS (virtual private server) is a rente
 
 </div>
 
-**Status:** v0.2.0. Seventeen chapters, three example configs (a config is a settings file), one read-only checker script with tests, a picture-first website source in [`website/`](website/README.md), and a fresh-server test script that is still unrun on a real server. Facts checked against official documentation and dated secondary reports on 21 and 22 December 2026.
+**Status:** v0.2.0. Seventeen chapters, three example configs (a config is a settings file), one read-only checker script with tests, a picture-first website live at [https://secure-vps-guide.pages.dev/](https://secure-vps-guide.pages.dev/) with source in [`website/`](website/README.md), and a fresh-server test script that is still unrun on a real server. Facts checked against official documentation and dated secondary reports on 21 and 22 December 2026.
 
 **Honest limit, before you buy anything:** this release has not yet been run end to end on a fresh server. It was checked against official documentation, dated secondary reports, and local tests. Follow the check in each chapter. Keep a second terminal open during risky steps. Prices, free plan limits, and dashboard labels change, so the chapters date every number and tell you to check the official page before you pay or click.
 
@@ -32,7 +32,7 @@ Words in that sentence, in plain form: a VPS (virtual private server) is a rente
 | Chapter 17, glossary and checklists | Glossary, checklists, and the full honesty note |
 | Example configs in [`examples/`](examples/README.md) | Ready, placeholders only |
 | Checker in [`scripts/check-server.sh`](scripts/check-server.sh) | Ready, read-only, tests in [`tests/`](tests/test-check-server.sh) |
-| Website source in [`website/`](website/README.md) | Built and reviewed, not published to a public home yet |
+| Website at [https://secure-vps-guide.pages.dev/](https://secure-vps-guide.pages.dev/), source in [`website/`](website/README.md) | Live on Cloudflare Pages, served bytes match the merged source |
 | Fresh-server test in [`scripts/fresh-server-test.sh`](scripts/fresh-server-test.sh) | Draft, read-only default, unrun on a real server |
 
 **Try it:** read [chapter 1](docs/01-the-big-picture.md) and [chapter 2](docs/02-three-doors.md) first. Decide who needs access. Then follow the chapters in order. You do not need to clone anything yet. A clone is a copy of this guide folder on your own machine. The checker runs on your server after setup, not on your laptop before you have a server. Running it on a laptop would report on the laptop, which teaches the wrong lesson. Chapter 13 gives the exact steps to get the checker onto the server. Keep the [glossary in chapter 17](docs/17-glossary-and-checklists.md) open while you read. It explains every term in one line.
@@ -225,7 +225,7 @@ Honest limits, stated in the output too: it cannot prove public reachability, be
 
 [`website/index.html`](website/index.html) is the picture-first front door to this guide in one file: the house picture, the three-doors picker, the tunnel and bouncer pictures, the port map, and a card for each chapter. It holds about thirteen hundred visible words against the full guide, and every card links into the chapters here, which stay the source of truth.
 
-This repository holds source only, so nothing deploys itself. Open the file in a browser to review it locally. A public website home is a separate owner decision after the finished site is approved.
+The public home is [https://secure-vps-guide.pages.dev/](https://secure-vps-guide.pages.dev/) on Cloudflare Pages. It serves the exact merged `website/index.html` bytes, so this repository stays the source of truth and corrections land here first. You can also open the file in a browser to review it locally.
 
 ## Test It on a Fresh Server
 
@@ -275,7 +275,7 @@ Your server is a different matter, and the guide treats it plainly. Tailscale an
 | [`examples/`](examples/README.md) | Three placeholder configs, explained |
 | [`scripts/check-server.sh`](scripts/check-server.sh) | The read-only checker |
 | [`scripts/fresh-server-test.sh`](scripts/fresh-server-test.sh) | Read-only fresh-server test draft, unrun on a real server |
-| [`website/`](website/README.md) | Picture-first website source, not published yet |
+| [`website/`](website/README.md) | Picture-first website source, live on Cloudflare Pages |
 | [`tests/test-check-server.sh`](tests/test-check-server.sh) | Checker tests with stub tools and fixture configs |
 | [`CONTRIBUTING.md`](CONTRIBUTING.md) | How to propose a fix or a chapter change |
 | [`SECURITY.md`](SECURITY.md) | How to report a security problem in the guide or checker |
@@ -310,12 +310,12 @@ Rules for changing the guide itself:
 | Item | State |
 |---|---|
 | Seventeen chapters, examples, checker, and tests | Done in v0.1.0 |
-| Picture-first website source in this repo | Done in v0.2.0, public home not published yet |
+| Picture-first website source in this repo | Done in v0.2.0, live on Cloudflare Pages |
 | Fresh-server test run of the full main path, gaps named | Next, before any stronger claim |
 | Recheck Tailscale facts on official pages | Next, official pages refused reads on 21 and 22 December 2026 |
 | Recheck Coolify and Headscale facts on official pages | Done 22 December 2026, dated in the chapters |
 | Move the main path to a newer Ubuntu LTS when every tool supports it | Planned, evidence first |
-| Public guide website | Source ready in v0.2.0, public home only after owner approval |
+| Public guide website | Live at https://secure-vps-guide.pages.dev/ |
 | More sample apps beyond the hello app | As needed, beginner size only |
 
 Roadmap items are intentions, not promises. The status table at the top of this file is the source of truth for what works today.
